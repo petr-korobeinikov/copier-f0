@@ -11,7 +11,9 @@ unless it leaves every spec true.
   no session hands uncommitted work to the next.
 - **Nothing is committed to `develop` or to a `feature/` or `bugfix/` branch
   before the owner has reviewed its diff in CLion;**
-  a passing hook or a request to finish does not replace it.
+  a passing hook does not replace it.
+  Once the owner has seen the result, their word to finish is that review:
+  the session archives, commits and finishes the branch without asking again.
 - **Memory keeps decisions and preferences, the direction included,
   never the state of work:**
   what is planned, uncommitted or under review is read from git and `openspec list`.
@@ -108,8 +110,12 @@ unless it leaves every spec true.
   applies the change's deltas to `openspec/specs/` and moves the change into `openspec/changes/archive/`:
   on `develop` within the change's one commit,
   on a branch within its last commit before the finish.
-- **Before the finish, the owner reviews `git diff develop...feature/<id>`**
-  against the subject the proposal names.
+- **The finish shows no diff again:**
+  each commit on `feature/<id>` was reviewed as it was made,
+  so on the owner's word to finish the session archives the change,
+  commits it and runs the `git flow feature finish` above, its `--squash-message` included.
+  The apply skill's offer of a review before archiving is skipped,
+  and the archive skill is not used: `openspec archive <id> -y` syncs the specs without its prompts.
 - **A stop** — a decision the plan did not make, or a change wider than its specs —
   first moves a change made on `develop` to `feature/<id>`,
   as `git flow feature start <id>` takes the uncommitted work along.
