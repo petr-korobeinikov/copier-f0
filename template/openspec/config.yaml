@@ -67,7 +67,10 @@ context: |
   Canonical TDD, and it binds the business logic: write the failing test,
   watch it fail for the right reason, write the minimum code that passes,
   then refactor with the suite green. A task is never marked complete while
-  a test is failing or skipped; report the failure instead.
+  a test is failing or skipped; report the failure instead. A test never
+  swaps the value it expects for the value it checks: an `assert` puts the
+  value it checks on the left and the value it expects on the right
+  (`assert(counter_count(counter) == 3)`).
 
   The code is idiomatic C at the level of nginx as Igor Sysoev wrote it:
   strict, tidy and uniform, read left to right and top to bottom. The style
