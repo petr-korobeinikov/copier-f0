@@ -62,6 +62,16 @@ context: |
   `mise.lock` is written only by mise - never deleted, never recreated by
   hand.
 
+  ## Tooling
+
+  The project is worked on in CLion, and the agent works through CLion's MCP
+  server. If that server is off, the agent proposes turning it on; if
+  `.mcp.json` has no entry for it, the agent proposes adding one. Once it is
+  reachable, the agent uses it wherever the IDE knows more than the text: a
+  rename goes through its refactoring, a symbol is found by its index, a
+  file's problems come from its inspections, and a build or a run
+  configuration is run through it.
+
   ## Engineering
 
   Canonical TDD, and it binds the business logic: write the failing test,
