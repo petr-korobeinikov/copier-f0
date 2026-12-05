@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.0 — 2026-12-05
+
+### 🚀 Features
+
+- Let the word to finish stand for the review (`6edc3d6`)
+- Settle questions by official sources (`64e91ba`)
+- Bind every agent by the project's rules (`1420498`)
+- Keep expected and actual apart in tests (`ecdb824`)
+- Work through CLion's MCP server (`c6e19df`)
+- Check new names in the design (`97559bd`)
+
+### 📚 Documentation
+
+- Check a change against the working tree (`1467754`)
+
 ## 2026.11.3 — 2026-11-28
 
 ### 🏗️ Build & CI
