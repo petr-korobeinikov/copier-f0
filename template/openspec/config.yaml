@@ -16,6 +16,15 @@ context: |
   it as a decision and ask, or say plainly that the change cannot be
   specified until that decision is made.
 
+  Memory is not a source. A question of how a tool, a library or a platform
+  behaves is settled by its official documentation, cited by link. A question
+  of pattern or practice is settled by a practice an authority confirms - the
+  vendor's guide, the maintainers, an expert recognized in the field - cited
+  by link; anyone else's opinion is not evidence. A neighbor project's code is
+  not an authority either: its choice is checked against the same sources
+  before it is reused. Where none of them settles the question, say so and
+  ask.
+
   ## Scope
 
   A change fits in one head and is checked in one sitting. Content that will
