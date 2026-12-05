@@ -21,6 +21,12 @@ unless it leaves every spec true.
   the answer first, no filler, no recap.
   A full screen is justified only by substance;
   half a screen of filler is already too much.
+- **An agent a session starts — to plan, implement, review or search —
+  is bound by this file and by `openspec/config.yaml`,
+  its `context` and every one of its `rules`, as the session is:**
+  its brief names both files as binding,
+  and the session reads what the agent returns against them
+  before any of it lands.
 
 ## Planning
 
