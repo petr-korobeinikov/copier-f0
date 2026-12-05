@@ -8,13 +8,14 @@ the projects it generates have both.
 
 ## Check a Change
 
-A change is checked by use, in a project generated from the working tree,
-where Copier takes uncommitted changes too:
+A change is checked by use, in a project generated from the working tree.
+Without `--vcs-ref=HEAD` Copier takes the latest tag instead;
+with it, uncommitted changes are included too:
 
 ```shell
 mise trust
 mise install
-mise exec -- copier copy . "$(mktemp -d)/f0-check"
+mise exec -- copier copy --vcs-ref=HEAD . "$(mktemp -d)/f0-check"
 ```
 
 Bring the project to life as [Create a project](README.md#create-a-project) says,
@@ -22,9 +23,18 @@ then exercise what the change touches:
 the build, the tests, the hooks, the docs site,
 and CI through `mise run check-workflow`.
 A change to how a project updates is checked
-by `copier update` on a project generated before it.
+on a project generated before the change and committed,
+from the template's clone:
 
-A tool's version in `template/mise.toml` changes together with `template/mise.lock`,
+```shell
+GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+    GIT_CONFIG_VALUE_0=normal \
+    mise exec -- copier update --skip-answered --vcs-ref=HEAD /absolute/path/to/project
+```
+
+A tool's version in `template/mise.toml` changes together with
+`template/mise.lock` and `template/.mise/locks/`,
 written by `mise lock` in a generated project and carried back.
 
 ## CI
