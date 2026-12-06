@@ -35,8 +35,9 @@ unless it leaves every spec true.
   Planning starts on `develop` with a clean tree,
   a replan of a change under implementation on its branch,
   and each artifact follows what `openspec instructions <artifact> --change <id>` returns.
-  A fact the docs and the code cannot settle is probed only with the owner's yes,
-  or recorded as an assumption that the first task checks.
+  A fact the docs and the code cannot settle is probed before the plan lands,
+  only with the owner's yes;
+  no task checks an assumption the plan rests on, and none ends in "else replan".
 - **Before writing, the session says how hard the change is, and why, in one line,
   and offers the model and effort for it:**
 
