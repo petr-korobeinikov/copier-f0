@@ -179,7 +179,7 @@ context: |
 
   Every finding the audit leaves open is planned as a change of its own, and
   none is dropped at planning: one the rules above weigh as poor payback is
-  planned all the same, saying so in its Why for the owner to strike. The
+  planned all the same, saying so in its Why. The
   changes land in this order: first what ships or misleads - the release
   build's content, a test that passes without proving anything, a statement
   that is false - then names, then structure and build, then reuse, then the

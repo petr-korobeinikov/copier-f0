@@ -79,7 +79,6 @@ unless it leaves every spec true.
     cut before its launch from the local `develop` commit,
     or, in a chain, from the commit of the agent before it.
     It writes one plan by the rules above, asks nothing,
-    marks in its proposal each arguable decision for the owner to strike,
     runs the three checks, and commits on its own branch.
   - The session brings every plan into the checkout, staged, where the IDE shows it,
     reads each whole — a report is a claim —
