@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.1 — 2026-12-08
+
+### 🚀 Features
+
+- Keep design values out of specs and assumptions out of tasks (`ee2bff5`)
+- Read a type's role from the SDK's documentation (`448a375`)
+
+### ⚙️ Miscellaneous Tasks
+
+- Drop the strike list (`68f1ee0`)
+
 ## 2026.12.0 — 2026-12-05
 
 ### 🚀 Features
