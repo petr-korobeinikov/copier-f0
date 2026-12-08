@@ -133,6 +133,13 @@ context: |
   and `keymap_*`, and `alloc` and `free` open and close an instance's life. An
   implementation puts what it rests on after its header's name
   (`transport_bluetooth.c`), a test's double `fake` (`transport_fake.c`).
+  A role the platform names keeps its word - `View`, `ViewDispatcher`,
+  `ViewHolder`, a scene's `on_enter`, `on_event` and `on_exit` - and the
+  word wins over any other. Which role a type plays is read where the
+  platform defines it, never guessed: first the SDK's documentation
+  (https://developer.flipper.net/flipperzero/doxygen/) - a `ViewDispatcher`
+  connects several views to the `Gui` and switches between them, a
+  `ViewHolder` connects a single one - then the pattern's canonical author.
   Identifiers are spelled in full. A short form survives only where it is the
   domain's own name (`id`, `url`, `hid`) or C's own idiom (`i` for a loop
   counter), and a name is never shortened to fit a line.
@@ -210,7 +217,7 @@ rules:
     - "A screen is assembled from UI components that each do one thing and are named for it; a screen written as a single component keeps its seams inside it."
     - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Name each file's one task in a sentence with no \"and\"; needing one means the design holds two files."
-    - "Check each new file's, type's and function's name against the naming rules under Engineering before it enters the design - a file's name prefixes its content (`keymap.h` holds `Keymap` and `keymap_*`), an implementation puts what it rests on after its header's name (`transport_bluetooth.c`), a test's double puts `fake` there; a name recorded among the owner's decisions is checked all the same."
+    - "Look each new type's role up in the SDK's documentation or the pattern's canonical source, cited by link in the design, and check each new file's, type's and function's name against the naming rules under Engineering before it enters the design - a file's name prefixes its content (`keymap.h` holds `Keymap` and `keymap_*`), an implementation puts what it rests on after its header's name (`transport_bluetooth.c`), a test's double puts `fake` there; a name recorded among the owner's decisions is checked all the same."
     - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
     - "A risk is one line: the risk, an arrow, the mitigation."
   tasks:
