@@ -29,8 +29,9 @@
   ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md)):
   on `develop` it waits uncommitted,
   on `feature/<id>` it becomes the first commit.
-- **A plan passes two checks before that review:**
-  `wc -w` within the budgets `openspec/config.yaml` gives, a tenth over at most,
+- **A change of full rigor, as `rules.proposal` defines it,
+  passes two checks before that review:**
+  `wc -w` within the budgets the `rules` give, a tenth over at most,
   and `openspec validate <id> --strict`.
   One that builds on changes in flight
   also passes a trial in a copy of the repository:

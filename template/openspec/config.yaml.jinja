@@ -1,23 +1,25 @@
 # https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/customization.md
 schema: spec-driven
 
-# Project context. Injected into every artifact instruction and into the
-# apply / archive operations.
 context: |
   ## Scope
 
   A change fits in one head and is checked in one sitting. Content that will
-  not fit the budgets under Writing means the change is split along capability
-  boundaries; a scenario is never dropped to fit.
+  not fit the budgets in the rules below means the change is split along
+  capability boundaries; a scenario is never dropped to fit.
+
+  A capability is a behavior: its id names a subject of the domain or an
+  action of the user (`catalog-browsing`, `subscription-access`), never a UI
+  element, a screen or a look. How the app looks lives on the design's
+  boards and in the code's named constants. Test data lives in fixtures, and
+  process rules in `.claude/rules/`. None of them is a capability.
 
   ## Writing
 
   Words cost the reader's time: cut words, never content.
 
   - Concrete over descriptive: a number, a path, a type, a command or an error
-    text - not an adjective, and not a summary of one. In a spec, the concrete
-    form of a size, a position, a duration or a text is the name of its board
-    or constant; the value itself lives where that name is defined.
+    text - not an adjective, and not a summary of one.
   - Each fact lives in one artifact - why in the proposal, what in the spec,
     how in the design, steps and results in the tasks - and the others point
     to it.
@@ -26,30 +28,40 @@ context: |
   - A table replaces paragraphs whenever the items share fields.
   - No throat-clearing ("worth noting", "importantly", "in order to"), and no
     narration of what was done - the diff shows that.
-  - Budgets, in words, for a change's artifacts: proposal 600, design 800,
-    each spec document 500, tasks 600 as planned, and three lines of notes
-    under each task once it is done. `wc -w` checks them before the plan is
-    reviewed; up to a tenth over passes, beyond that words are cut.
+  - This context stays within 800 words by `wc -w`, the largest artifact's
+    budget: it rides into every artifact, so it never outweighs one.
 
-# Per-artifact rules, additive to the schema's own guidance.
+  ## Domain
+
+  The domain is in `docs/domain.md`.
+
 rules:
   proposal:
     - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
     - "Say in one line how hard the change is - relatively simple, complex, or needing very deep study - and why: a simple change is implemented on `develop`, any other on `feature/<id>`."
-    - "Name the queued plans the change builds on, in apply order, or say it builds on `develop` alone."
+    - "Next to it, name the change's rigor, lite or full, after OpenSpec's progressive rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change is a proposal, its delta specs and its tasks, with a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
+    - "A change that leaves every behavior as it is - a refactor, tooling, docs - declares `skip_specs: true` in its `.openspec.yaml` and writes no delta spec."
+    - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/committing.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
+    - "Name the terms and actors the change adds, changes or removes, and the decisions that will outlive it - or say it touches none: each of them lands in `docs/`. A rule whose reason lies outside the product - a store, a law, a contract, a company policy - names that source."
     - "If the Capabilities section cannot be delivered inside the spec budget, propose several changes instead of one and say in Why which one comes first."
     - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."
     - "A dependency's audit is a table - version, license, source, known vulnerabilities, transitive artifacts - with prose only for a finding."
+    - "A full change's proposal runs to 600 words at most."
   specs:
-    - "A spec whose requirements will not fit the budget is split along capability boundaries - the overflow becomes its own spec, or its own change when it carries tasks of its own."
+    - "A spec uses the terms of `docs/domain.md` word for word, never a synonym."
+    - "A capability id never ends in `-layout` or `-look` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
+    - "A spec whose requirements will not fit the budget first sheds what is implementation - geometry, components, an API. Only what still will not fit is split, along behavior: the overflow becomes its own spec, or its own change when it carries tasks of its own, and never a spec per screen."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
-    - "A requirement names the design's board or constant, never its value: sizes, positions, durations and texts live on the boards, in the code's named constants and in design.md, and a scenario checks against the board by name."
-    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it."
-    - "State the behavior, not the API that renders it: a requirement naming a UI framework type or a platform SDK belongs in design instead."
-    - "A requirement a queued plan also changes is MODIFIED from that plan's text, carried whole."
-    - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise."
+    - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name. For the look the source is the design - a board or a constant: sizes, positions, durations and texts live on the boards, in the code's named constants and in design.md. A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
+    - "Likewise a requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies: the schema is the contract, and a scenario checks a response by the operation's name and by the behavior it observes."
+    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it. A scenario's THEN states what is observed as an invariant or a relation - inside the screen, overlapping nothing, an order, a count, a state - never a coordinate, a size in pixels or a drawing call."
+    - "State the behavior, not the framework that implements it: a requirement naming a framework type or a platform SDK belongs in design instead."
+    - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
+    - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise. It gives the reason and source of a rule from outside the product, which a change to an existing capability gives in its proposal."
+    - "A change that removes a capability's last requirement retires the capability: its `.openspec.yaml` declares `retire_capabilities: true` beside `schema:`, the main spec holds nothing outside its title, `## Purpose` and its requirement blocks, and the proposal names the retirement - without the flag the archive aborts."
+    - "In a full change, each spec document runs to 500 words at most."
   design:
     - "Say which layer the behavior lands in - the core, the UI above it, or platform-specific code."
     - "Anything placed in platform-specific code carries the reason it cannot be shared; being easier to write there is not one."
@@ -58,17 +70,19 @@ rules:
     - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Name each file's one task in a sentence with no \"and\"; needing one means the design holds two files."
     - "Look each new type's role up in the SDK's documentation or the pattern's canonical source, cited by link in the design, and check each new file's, type's and function's name against the naming rules in `.claude/rules/engineering.md` before it enters the design - a file's name prefixes its content (`keymap.h` holds `Keymap` and `keymap_*`), an implementation puts what it rests on after its header's name (`transport_bluetooth.c`), a test's double puts `fake` there; a name recorded among the operator's decisions is checked all the same."
-    - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
+    - "Record a decision only where there was a real alternative, and mark one that will outlive the change - the tasks carry it into `docs/`; a design with none says so in one line instead of filling its sections."
     - "A risk is one line: the risk, an arrow, the mitigation."
+    - "A full change's design runs to 800 words at most."
   tasks:
     - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan is reviewed."
     - "Order tasks test-first: a task that changes business logic opens with the failing test that pins it."
     - "Keep each task independently verifiable - it ends with a green suite, not with work left dangling for the next task."
     - "Name how each task is checked - the command to run or the observation that proves it done; a task with no check is not a task."
     - "A task is a step and its check in at most 60 words; its reason lives in the design, and the task points there."
-    - "A count the queued plans change, such as a test total, is the base plus their deltas, marked expected."
+    - "A count the changes in flight change, such as a test total, is the base plus their deltas, marked expected."
+    - "A change whose proposal names a term, an actor or a lasting decision, or whose design marks one, has a task bringing `docs/` in line, checked by `mise run docs:build` and a read of each page: everything named is defined in the domain's words, with no place in the code."
+    - "A full change's tasks run to 600 words as planned, and the notes under a finished task to three lines."
 
-# Per-operation advisory guidance. Only `apply` and `archive` are supported.
 operations:
   apply:
     guidance:
