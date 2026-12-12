@@ -22,13 +22,25 @@ so fixes are best-effort.
 
 ## What Generating Runs
 
-The template uses none of the features Copier calls unsafe —
-Jinja extensions, tasks and migrations —
-so `copier copy` and `copier update` run no command of the template's
-and never need `--trust`.
-Its code runs only when called in the generated project:
-`mise install` installs the tools pinned in the project's `mise.lock`,
-and `mise run setup` deploys the Flipper SDK under `sandbox-exec`.
+The template uses a task and a migration, features Copier calls unsafe,
+so `copier copy` and `copier update` need `--trust`.
+The migration runs `copier/regenerate-openspec-skills.sh` once, in the project, after each `copier update`.
+The task runs `copier/setup.sh` once, in the new project, on `copier copy` only.
+The script runs, in order:
+
+| Step | What it does |
+|---|---|
+| `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
+| `npx skills add petr-korobeinikov/skills` | installs the `skills` CLI at its latest npm version and the skills at the head of `petr-korobeinikov/skills`; **neither is pinned** |
+| `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
+| `git init` | creates the repository |
+| `mise run setup` | sets up git-flow from `.gitflow`, writes the `pre-commit` and `commit-msg` hooks, and deploys the Flipper SDK under `sandbox-exec` |
+
+If a step fails,
+the script stops and prints the commands that finish the setup by hand;
+generation still succeeds.
+A failed skills install only warns,
+and the script goes on.
 The generated project's own policy is its `SECURITY.md`.
 
 ## Dependency Security Posture

@@ -47,7 +47,7 @@ Each step is a command to run before pushing:
 |---|---|
 | `test` | `mise run test` |
 | `build` | `mise exec -- sh -c 'ufbt update --branch "$FLIPPER_SDK_VERSION"'`, `mise run build`, `mise exec -- ufbt lint`, `mise run clang-tidy` |
-| `hygiene` | `mise exec -- prek run --all-files`, `mise exec -- actionlint -pyflakes=`, `mise exec -- openspec update`, after which `git ls-files --others --exclude-standard` lists what it did before and `git diff --exit-code` passes |
+| `hygiene` | `mise exec -- prek run --all-files`, `mise exec -- actionlint -pyflakes=` |
 | `docs` | `mise run docs:build` |
 
 On the Mac, `mise run setup` stands in for `build`'s first step.

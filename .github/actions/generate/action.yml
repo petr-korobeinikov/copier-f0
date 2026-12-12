@@ -12,10 +12,11 @@ runs:
         install_args: aqua:astral-sh/uv pypi:copier
     # HEAD, not the latest tag Copier takes by default, so the commit under test is the one
     # generated. Outside the checkout, so mise does not merge this repository's mise.toml into
-    # the project's; prek and actionlint need the files in git's index.
+    # the project's; prek and actionlint need the files in git's index. The setup task deploys
+    # the SDK under sandbox-exec, which Linux lacks: each job sets up what it needs instead.
     - shell: sh
       run: |
-        mise exec -- copier copy --vcs-ref=HEAD --defaults --quiet \
+        mise exec -- copier copy --vcs-ref=HEAD --defaults --quiet --trust --skip-tasks \
             --data 'app_name=Template CI' \
             --data app_category=Tools \
             --data 'app_description=Proves the copier-f0 template in CI' \

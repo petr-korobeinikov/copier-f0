@@ -33,20 +33,21 @@ mise install
 Generate the project:
 
 ```shell
-mise exec -- copier copy gh:petr-korobeinikov/copier-f0 ../f0-my-app
+mise exec -- copier copy --trust gh:petr-korobeinikov/copier-f0 ../f0-my-app
 ```
 
 Copier asks about the app and its license.
 If you pick Other as the license, add your own `LICENSE` file.
+Then it sets the project up:
+the tools, the agent skills and every OpenSpec workflow skill,
+git with git-flow and the hooks,
+and the pinned Flipper SDK with the app built on it.
+A step that fails prints the commands that finish the setup by hand.
 
-Set the project up and make the first commit:
+Make the first commit:
 
 ```shell
 cd ../f0-my-app
-git init
-mise trust
-mise install
-mise run setup
 git add -A
 git commit -m "chore: generate from copier-f0"
 ```
@@ -64,10 +65,11 @@ mise install
 GIT_CONFIG_COUNT=1 \
     GIT_CONFIG_KEY_0=status.showUntrackedFiles \
     GIT_CONFIG_VALUE_0=normal \
-    mise exec -- copier update --skip-answered "$(cd ../f0-my-app && pwd -P)"
+    mise exec -- copier update --skip-answered --trust "$(cd ../f0-my-app && pwd -P)"
 ```
 
-Copier asks only the new questions.
+Copier asks only the new questions,
+and after the merge it rewrites the OpenSpec skills in the project.
 If it reports a conflict, find the `<<<<<<<` markers in the files and fix them by hand:
 the hooks won't commit them.
 
@@ -88,6 +90,7 @@ git commit -m "chore: update from copier-f0"
 
 - Copier takes the new template from GitHub;
   the clone only gives it Copier's pinned version.
+- Copier refuses to rewrite the OpenSpec skills without `--trust`.
 - Copier fails on a path with `..`, so the path is made absolute.
 - Where git's `status.showUntrackedFiles` is `all`,
   the SDK's files overflow Copier's call to git;

@@ -10,6 +10,13 @@ _preserve_symlinks: true
 # A skip-if-exists path is left out of both the render and that diff (_main.py:505).
 _skip_if_exists:
     - "asset/icon/{{ app_id }}.png"
+_tasks:
+    - command: [sh, "{{ _copier_conf.src_path }}/copier/setup.sh"]
+      when: "{{ _copier_operation == 'copy' }}"
+# A migration with no version runs on every update, once, in the project, after the merge;
+# a task with `when: update` would also run in Copier's two scratch renders.
+_migrations:
+    - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
 
 # fbt packs the name into 32 ASCII bytes, the last kept for the NUL
 # (scripts/fbt/elfmanifest.py:42), and it sits in a Python and a C string literal.

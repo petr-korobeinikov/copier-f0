@@ -2,7 +2,10 @@
 
 This repository is the template itself:
 `copier.yml` asks the questions,
-and everything under `template/` becomes the generated project.
+everything under `template/` becomes the generated project,
+and `copier/` holds the scripts Copier runs in it:
+`setup.sh` once, after `copier copy`,
+and `regenerate-openspec-skills.sh` after every `copier update`.
 It has one branch, `main`, and no hooks or git-flow of its own;
 the projects it generates have both.
 
@@ -15,11 +18,11 @@ with it, uncommitted changes are included too:
 ```shell
 mise trust
 mise install
-mise exec -- copier copy --vcs-ref=HEAD . "$(mktemp -d)/f0-check"
+mise exec -- copier copy --trust --vcs-ref=HEAD . "$(mktemp -d)/f0-check"
 ```
 
-Bring the project to life as [Create a project](README.md#create-a-project) says,
-then exercise what the change touches:
+Copier sets the project up as [Create a project](README.md#create-a-project) says;
+make the first commit, then exercise what the change touches:
 the build, the tests, the hooks, the docs site,
 and CI through `mise run check-workflow`.
 A change to how a project updates is checked
@@ -30,7 +33,7 @@ from the template's clone:
 GIT_CONFIG_COUNT=1 \
     GIT_CONFIG_KEY_0=status.showUntrackedFiles \
     GIT_CONFIG_VALUE_0=normal \
-    mise exec -- copier update --skip-answered --vcs-ref=HEAD /absolute/path/to/project
+    mise exec -- copier update --skip-answered --trust --vcs-ref=HEAD /absolute/path/to/project
 ```
 
 A tool's version lives in `versions.yml` alone,

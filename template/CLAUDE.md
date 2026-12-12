@@ -163,5 +163,7 @@ nothing else writes either file.
 
 ## Generated files
 
-The `openspec` and `openspec-*` skills under `.agents/skills/` and their links under `.claude/skills/` are generated —
-regenerate them via `mise exec -- openspec update`, don't hand-edit.
+The `openspec` and `openspec-*` skills under `.agents/skills/` and their links under `.claude/skills/` are generated, don't hand-edit them:
+`copier update` regenerates them,
+writing every workflow whatever the global OpenSpec profile;
+`openspec update` would cut them back to that profile.
