@@ -83,4 +83,4 @@ jobs:
           version: 2026.11.2
           cache: false
           install_args: aqua:astral-sh/uv pypi:zensical
-      - run: mise run docs-build
+      - run: mise run docs:build

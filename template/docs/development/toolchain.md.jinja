@@ -36,9 +36,9 @@ Project tasks are files in `.mise/tasks/`:
   It runs on macOS only.
 - `check-workflow` runs the jobs of `.github/workflows/ci.yml` through `act`,
   contained, against colima's Docker socket unless `DOCKER_HOST` says otherwise.
-- `docs-build` builds the site from `docs/` into `.site/`,
+- `docs:build` builds the site from `docs/` into `.site/`,
   failing on a link to a missing page.
-- `docs-dev` serves it at `{{ docs_url | regex_replace('^https://[^/]+', 'http://127.0.0.1:8000') }}`,
+- `docs:serve` serves it at `{{ docs_url | regex_replace('^https://[^/]+', 'http://127.0.0.1:8000') }}`,
   reloading the open page on each saved edit.
 - `release` cuts a release from `develop` and pushes it; see [Release](../contributing/release.md).
 
