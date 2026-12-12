@@ -9,13 +9,22 @@ for a Flipper Zero app,
 developed spec-driven on [OpenSpec](https://github.com/Fission-AI/OpenSpec)
 and driven through Claude Code.
 
-> [!IMPORTANT]
-> For most vibe-coded apps of a single file, this template is overkill.
+> [!CAUTION]
+> **Not for vibe coders.**
+>
+> This template is a poor fit if you:
+>
+> - build an app from one-shot prompts;
+> - pile the whole app into a single file for fun;
+> - ship code you do not understand.
+>
 > Its rules are strict:
-> every change is planned as an OpenSpec change before its code is written,
-> the plan is reviewed before any code,
-> and nothing is committed before its diff is reviewed.
-> It does not suit vibe coding with one-shot prompts.
+>
+> - a change that changes a spec is planned as an OpenSpec change before its code is written;
+> - the plan is reviewed before any code;
+> - nothing is committed before its diff is reviewed.
+>
+> If reading what the model wrote sounds like a chore, look elsewhere.
 
 ## Features
 
