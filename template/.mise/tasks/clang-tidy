@@ -25,9 +25,7 @@ check_file() {
     2>&1
 }
 
-# A header's finding shows only when the header is read itself, so every .c and .h under src/,
-# at any depth; the here-document, unlike a pipe, keeps the loop in this shell, so status
-# outlives it.
+# A header's finding shows only when the header is read itself.
 check_sources() {
   files=$(find src -type f \( -name '*.c' -o -name '*.h' \) | sort)
   status=0

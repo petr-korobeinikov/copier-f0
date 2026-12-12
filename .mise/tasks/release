@@ -53,7 +53,6 @@ undo() {
   exit "$status"
 }
 
-# Atomic, so origin gets the commit and the tag together or neither.
 publish() {
   git-cliff --tag "v$name" --output CHANGELOG.md
   git add CHANGELOG.md

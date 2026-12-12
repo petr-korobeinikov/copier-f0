@@ -13,8 +13,7 @@ find_files() {
   tests=$(find test -type f -name '*_test.c' | sort)
 }
 
-# test/<path>_test.c tests src/core/<path>.c, linked with the fakes passed after it. The SDK's
-# warning flags, plus the sanitizers the device cannot run.
+# The SDK's warning flags, plus the sanitizers the device cannot run.
 run_test() {
   test=$1
   shift
@@ -31,7 +30,6 @@ run_test() {
   "$dir/$unit"
 }
 
-# A test links every fake there is; here-documents, unlike pipes, keep the loops in this shell.
 run_tests() {
   set --
   while IFS= read -r fake; do

@@ -5,7 +5,6 @@
 #MISE   at the project's birth and in every fresh clone"""
 set -eu
 
-# The SDK is deployed under a write-deny sandbox: writes land only in the project and temp.
 root=$(pwd -P)
 profile='(version 1)(allow default)(deny file-write*)
 (allow file-write* (subpath (param "root")) (subpath "/private/tmp")
@@ -35,14 +34,12 @@ track_base_branches() {
   done
 }
 
-# `init --force` lays down main and develop and leaves .gitflow untouched;
-# `config sync` copies the committed model into .git/config, which a clone does not carry.
+# `init --force` leaves the committed .gitflow untouched; `config sync` copies it into .git/config.
 init_git_flow() {
   git flow init --force --preset=classic --defaults
   git flow config sync
 }
 
-# Wires the pre-commit and commit-msg hooks prek.toml names into .git/hooks.
 install_hooks() {
   prek install
 }
