@@ -4,28 +4,6 @@ schema: spec-driven
 # Project context. Injected into every artifact instruction and into the
 # apply / archive operations.
 context: |
-  ## Working agreement
-
-  The reader is a peer, not a customer. No basics, no hand-holding, no restating
-  what the code already says. Name the trade-off instead of listing every
-  option. Push back on a decision that looks wrong and say why; silent
-  agreement is worse than an argument.
-
-  This project is young and most of it is undecided. A rule is written here
-  only once it has been settled, and everything absent is still open. Do not
-  invent a domain fact, a file layout or a dependency to fill a gap - propose
-  it as a decision and ask, or say plainly that the change cannot be
-  specified until that decision is made.
-
-  Memory is not a source. A question of how a tool, a library or a platform
-  behaves is settled by its official documentation, cited by link. A question
-  of pattern or practice is settled by a practice an authority confirms - the
-  vendor's guide, the maintainers, an expert recognized in the field - cited
-  by link; anyone else's opinion is not evidence. A neighbor project's code is
-  not an authority either: its choice is checked against the same sources
-  before it is reused. Where none of them settles the question, say so and
-  ask.
-
   ## Scope
 
   A change fits in one head and is checked in one sitting. Content that will
@@ -51,146 +29,7 @@ context: |
   - Budgets, in words, for a change's artifacts: proposal 600, design 800,
     each spec document 500, tasks 600 as planned, and three lines of notes
     under each task once it is done. `wc -w` checks them before the plan is
-    committed; up to a tenth over passes, beyond that words are cut.
-
-  ## Platform
-
-  The deterministic core includes no Flipper SDK header and is tested on the
-  host; `view` above it only renders the state it is handed. Platform-specific
-  code carries only what genuinely cannot be shared, and each such entry is a
-  decision worth naming in the design. The host tests compile with the system
-  `cc`, unpinned, and run on `assert` and `test/test.h`, with no framework.
-
-  The toolchain is pinned in `mise.toml` with every version in full, and
-  `mise.lock` is written only by mise - never deleted, never recreated by
-  hand.
-
-  ## Tooling
-
-  The project is worked on in CLion, and the agent works through CLion's MCP
-  server. If that server is off, the agent proposes turning it on; if
-  `.mcp.json` has no entry for it, the agent proposes adding one. Once it is
-  reachable, the agent uses it wherever the IDE knows more than the text: a
-  rename goes through its refactoring, a symbol is found by its index, a
-  file's problems come from its inspections, and a build or a run
-  configuration is run through it.
-
-  ## Engineering
-
-  Canonical TDD, and it binds the business logic: write the failing test,
-  watch it fail for the right reason, write the minimum code that passes,
-  then refactor with the suite green. A task is never marked complete while
-  a test is failing or skipped; report the failure instead. A test never
-  swaps the value it expects for the value it checks: an `assert` puts the
-  value it checks on the left and the value it expects on the right
-  (`assert(counter_count(counter) == 3)`).
-
-  The code is idiomatic C at the level of nginx as Igor Sysoev wrote it:
-  strict, tidy and uniform, read left to right and top to bottom. The style
-  rules are Flipper's: `CODING_STYLE.md` for names, its `.clang-format` for
-  the look, and `.editorconfig` holds what an editor can enforce.
-
-  A `switch` over an enum names every enumerator and has no `default:`:
-  both builds run `-Wall -Werror`, so `-Wswitch` stops them at an
-  enumerator a switch leaves out. What a function returns for a value no
-  case names follows the switch.
-
-  A table indexed by an enum takes its length from the enum's `…MAX`,
-  never from its rows. An enum a `switch` is over has no `…MAX`, which
-  every such switch would have to name, and indexes no table: a row left
-  out reads as zero with no warning, where a case left out stops the
-  build.
-
-  A named constant is a `static const` of its type, since a `#define` is
-  text with no type of its own. A `#define` names a constant only where C
-  requires an integer constant expression, which a `const` object is not,
-  as an array's length.
-
-  One file, one screen of code, one task, stated in one sentence with no
-  "and". Outgrowing a screen is a signal to look for the seam, never a license
-  to split by moving code to a second file. Linters and numeric limits are
-  chosen as the project grows.
-
-  Sources live in `src/`, one folder per layer - `src/core/`, `src/ui/` and
-  `src/platform/` - and tests in `test/`. There is no `include/`: a header
-  sits in its layer's folder. An include crosses a layer downward only and
-  relative to its file, as `"../core/keymap.h"`.
-
-  The app's pictures live in `asset/`, one folder per purpose: `asset/icon/`
-  for the Apps menu's icon, `asset/image/` for what the screens draw and
-  `asset/screenshot/` for the screenshots. Folder names are in the singular,
-  but for `docs/` with the folders under it, and for a name a tool fixes, as
-  `.github/workflows/`.
-
-  A header is the interface: a `.h` holds only the public contract, and
-  everything internal stays in the `.c`, raw data behind functions. A
-  dependency points at a header rather than at whatever fulfills it: the core
-  names what it needs, and platform-specific code supplies it, never the
-  reverse. A header is written for one consumer - a second consumer that needs
-  half of it is asking for a second header.
-
-  Types are `PascalCase` and in the singular, functions and variables
-  `snake_case`. A file's name prefixes its content: `keymap.h` holds `Keymap`
-  and `keymap_*`, and `alloc` and `free` open and close an instance's life. An
-  implementation puts what it rests on after its header's name
-  (`transport_bluetooth.c`), a test's double `fake` (`transport_fake.c`).
-  A role the platform names keeps its word - `View`, `ViewDispatcher`,
-  `ViewHolder`, a scene's `on_enter`, `on_event` and `on_exit` - and the
-  word wins over any other. Which role a type plays is read where the
-  platform defines it, never guessed: first the SDK's documentation
-  (https://developer.flipper.net/flipperzero/doxygen/) - a `ViewDispatcher`
-  connects several views to the `Gui` and switches between them, a
-  `ViewHolder` connects a single one - then the pattern's canonical author.
-  Identifiers are spelled in full. A short form survives only where it is the
-  domain's own name (`id`, `url`, `hid`) or C's own idiom (`i` for a loop
-  counter), and a name is never shortened to fit a line.
-
-  English is American English, its spelling and its words, in everything
-  the project names or writes: identifiers, files and folders, branch, change
-  and capability ids, specs, docs, comments, commit messages and every English
-  text a user reads - `color`, `behavior`, `dialog`, `favorite`, `license`,
-  `center`, `gray`, `canceled`, `labeled`, `initialize`, `analyze`, and
-  `check` rather than `tick`. A name the project does not own keeps its
-  owner's spelling: a library's or a platform's API, a proper name, a
-  quotation, a legal text.
-
-  A comment is written only where it is needed, and it says what the code
-  cannot: why it is written this way - the constraint it obeys, the trap it
-  avoids, the source it follows. Clear code carries none, and a comment that
-  restates what the code does is deleted, doc comments and docstrings
-  included. Code that cannot be read without one is renamed or split at its
-  seam first, and commented only if it still cannot. A directive to a
-  tool - a shebang, a linter's suppression - is code, not a comment, and
-  stays.
-
-  ## Housekeeping
-
-  A housekeeping change reads `README.md` and `docs/` against the tree as a
-  task of its own: a statement there outlives the change that made it true, and the next
-  reader, often an agent, acts on it. It does not read every comment again:
-  the comment rule under Engineering holds each one to its why whenever the
-  code under it changes.
-
-  A housekeeping pass opens with an audit split by dimension - names, the
-  statements comments and the README make, structure and build,
-  tests - in which each auditor only reads,
-  citing every finding by file and line with its count and the rule it
-  breaks. The reports stay beside the repository, outside version control,
-  for every plan after them to draw on.
-
-  Every finding the audit leaves open is planned as a change of its own, and
-  none is dropped at planning: one the rules above weigh as poor payback is
-  planned all the same, saying so in its Why. The
-  changes land in this order: first what ships or misleads - the release
-  build's content, a test that passes without proving anything, a statement
-  that is false - then names, then structure and build, then reuse, then the
-  coverage still missing, and last whatever moves a pixel. Each builds on
-  the tree its predecessors leave, so each is planned only once the one
-  before it has been applied, and counts its tables on that tree.
-
-  A rename is proved to be one: every suite's count and the test total
-  stand as before, version control shows each moved file as a rename, and a
-  search for every old name finds only what the plan keeps.
+    reviewed; up to a tenth over passes, beyond that words are cut.
 
 # Per-artifact rules, additive to the schema's own guidance.
 rules:
@@ -198,7 +37,7 @@ rules:
     - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
     - "Say in one line how hard the change is - relatively simple, complex, or needing very deep study - and why: a simple change is implemented on `develop`, any other on `feature/<id>`."
     - "Name the queued plans the change builds on, in apply order, or say it builds on `develop` alone."
-    - "Name the subject the change will land on `develop` with, in the Conventional Commits form `CLAUDE.md` gives - `feat(catalog): add a price filter`."
+    - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/committing.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
     - "If the Capabilities section cannot be delivered inside the spec budget, propose several changes instead of one and say in Why which one comes first."
     - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."
@@ -218,11 +57,11 @@ rules:
     - "A screen is assembled from UI components that each do one thing and are named for it; a screen written as a single component keeps its seams inside it."
     - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Name each file's one task in a sentence with no \"and\"; needing one means the design holds two files."
-    - "Look each new type's role up in the SDK's documentation or the pattern's canonical source, cited by link in the design, and check each new file's, type's and function's name against the naming rules under Engineering before it enters the design - a file's name prefixes its content (`keymap.h` holds `Keymap` and `keymap_*`), an implementation puts what it rests on after its header's name (`transport_bluetooth.c`), a test's double puts `fake` there; a name recorded among the owner's decisions is checked all the same."
+    - "Look each new type's role up in the SDK's documentation or the pattern's canonical source, cited by link in the design, and check each new file's, type's and function's name against the naming rules in `.claude/rules/engineering.md` before it enters the design - a file's name prefixes its content (`keymap.h` holds `Keymap` and `keymap_*`), an implementation puts what it rests on after its header's name (`transport_bluetooth.c`), a test's double puts `fake` there; a name recorded among the operator's decisions is checked all the same."
     - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
     - "A risk is one line: the risk, an arrow, the mitigation."
   tasks:
-    - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan lands."
+    - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan is reviewed."
     - "Order tasks test-first: a task that changes business logic opens with the failing test that pins it."
     - "Keep each task independently verifiable - it ends with a green suite, not with work left dangling for the next task."
     - "Name how each task is checked - the command to run or the observation that proves it done; a task with no check is not a task."

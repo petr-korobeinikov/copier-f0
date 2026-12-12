@@ -1,0 +1,46 @@
+# Tooling
+
+- **A tool is used as its official documentation for the pinned version says.**
+  Before a command, flag, file format or workflow step
+  the session has not just read in that documentation,
+  it reads it there, cites the link and only then acts.
+  It never guesses, never recalls from memory
+  and never borrows from a neighbor project.
+  Where the documentation does not settle the question,
+  the session stops and asks.
+
+  | Tool | Documentation |
+  | --- | --- |
+  | OpenSpec | <https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs> |
+  | git-flow-next | <https://github.com/gittower/git-flow-next/tree/v{{ git_flow_next_version }}/docs> |
+  | prek | <https://github.com/j178/prek/tree/v{{ prek_version }}/docs> |
+  | ufbt | <https://github.com/flipperdevices/flipperzero-ufbt/blob/v{{ ufbt_version }}/README.md> |
+  | Flipper SDK | <https://developer.flipper.net/flipperzero/doxygen/> |
+  | mise | <https://mise.jdx.dev/> |
+  | Zensical | <https://zensical.org/docs/> |
+  | Copier | <https://copier.readthedocs.io/en/stable/> |
+
+  The versions are the ones `mise.toml` pins;
+  mise and Copier are not pinned by the project,
+  and Zensical publishes no docs per version,
+  so theirs are the current docs.
+  The SDK's documentation is not tied to `FLIPPER_SDK_VERSION`:
+  the deployed SDK's headers, under `.ufbt/current/sdk_headers`,
+  settle a difference.
+  OpenSpec's docs name a workflow by its id, such as `propose` or `apply`;
+  here it runs as the `openspec-*` skill
+  [Supported Tools](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/supported-tools.md#generated-skill-names)
+  maps it to.
+
+- **The toolchain is pinned in `mise.toml` with every version in full,
+  and `mise.lock` is written only by mise:**
+  never deleted, never recreated by hand.
+- **The project is worked on in CLion,
+  and the session works through CLion's MCP server:**
+  if that server is off, the session proposes turning it on;
+  if `.mcp.json` has no entry for it, the session proposes adding one.
+  Once it is reachable,
+  the session uses it wherever the IDE knows more than the text:
+  a rename goes through its refactoring, a symbol is found by its index,
+  a file's problems come from its inspections,
+  and a build or a run configuration is run through it.

@@ -1,0 +1,74 @@
+# Planning
+
+- **A change is planned before its code is written,
+  in the same session and on the branch its code will take:**
+  `develop` for a simple change,
+  `feature/<id>`,
+  started with `git flow feature start <id>` before the proposal,
+  for any other.
+  Planning starts from a clean tree,
+  and each artifact follows `openspec instructions <artifact> --change <id>`;
+  a problem with no plan yet starts with the `openspec-explore` skill.
+  A fact the docs and the code cannot settle is probed before the review,
+  with the operator's yes when the probe runs or writes anything;
+  no task checks an assumption the plan rests on,
+  and none ends in "else replan".
+- **Before writing,
+  the session says how hard the change is, and why, in one line,
+  and offers the model and effort for it:**
+
+  | Change | Model, by its `/model` alias | Effort |
+  | --- | --- | --- |
+  | Relatively simple | `opus` | `high` |
+  | Complex or very complex | `opus` | `max` |
+  | Needs very deep study and understanding | `fable` | `max` |
+
+  The operator switches or not, and the session goes on with whatever is set.
+  The proposal records how hard the change is, and that picks its branch.
+- **The operator reviews the plan before any code is written**
+  ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md)):
+  on `develop` it waits uncommitted,
+  on `feature/<id>` it becomes the first commit.
+- **A plan passes two checks before that review:**
+  `wc -w` within the budgets `openspec/config.yaml` gives, a tenth over at most,
+  and `openspec validate <id> --strict`.
+  One that builds on changes in flight
+  also passes a trial in a copy of the repository:
+  `openspec archive -y` for each of them in order, this one last,
+  then `openspec validate --specs --strict`
+  flags no spec it did not flag before.
+- **The plan is live**
+  ([Editing & Iterating](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/editing-changes.md)):
+  an artifact the work shows wrong is edited in place,
+  after `openspec instructions <artifact> --change <id>`,
+  and lands with that work;
+  a changed intent is a new change.
+- **Changes that depend on each other are better not planned ahead:**
+  keep the direction in a roadmap or in memory,
+  and plan each once the one it builds on is archived.
+  Changes in flight land in the order they build on each other,
+  or the operator's.
+- **Several plans at once take one agent per plan, run by one session:**
+  - Before the launch, the operator confirms the number of agents,
+    their model and effort by the table above, and the items.
+  - The session maps what the items share — symbols, requirements, files —
+    and which plan answers for each.
+    Items that change one symbol or requirement are chained,
+    not run side by side.
+  - Each agent works in its own worktree under `.claude/worktrees/`,
+    on `feature/<id>` cut before its launch from the local `develop` commit,
+    or, in a chain, from the branch of the agent before it.
+    It writes one plan by the rules above, asks nothing,
+    runs the checks, and commits the plan on its branch.
+  - The session brings every plan into the checkout, staged,
+    where the IDE shows it,
+    reads each whole — a report is a claim —
+    and fixes what lies between them:
+    a symbol nothing reads any more, or one added for a neighbor;
+    one thing written under two plans;
+    a requirement two plans change;
+    a count that ignores the plans before it.
+    It runs the checks on the whole set,
+    and after the operator's review commits each fix on its plan's branch.
+  - The worktrees stay until the operator removes them;
+    each branch is then implemented as its change.

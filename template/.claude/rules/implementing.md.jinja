@@ -1,0 +1,41 @@
+# Implementing
+
+- **A change reaches `develop` as one commit with all of it:**
+  code, tests, ticked tasks and, when planned,
+  the specs it changes and its archived plan;
+  no fix-up, sync or archive commit follows it.
+  Its subject is the one the proposal names,
+  rewritten with any edit that changes what the change does;
+  a change with no plan gets its subject at the commit.
+- **A simple change that leaves every spec true
+  needs no plan and is made on `develop`;**
+  a planned change is implemented on the branch it was planned on.
+- **On `feature/<id>`, commits follow the work,**
+  each green and in the order a reviewer reads them, none squashed on the way.
+  `git flow feature finish <id> --squash-message "<the proposal's subject>"`
+  lands the branch:
+  `.gitflow` squashes features,
+  and only the flag gives the subject.
+- **After the last task comes the `openspec-verify-change` skill,
+  then `openspec-archive-change`**
+  ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md),
+  [Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md)),
+  its offer to sync the specs taken,
+  inside the change's one commit, or its last commit before the finish.
+  Where `.claude/skills/` lacks `openspec-verify-change`,
+  the operator runs `copier update`.
+  `openspec archive -y` serves only the trial archive.
+- **A stop** — a decision the plan did not make,
+  or a change wider than its specs —
+  is raised with the operator,
+  and the work waits for the answer.
+  A decision goes into the artifact it belongs to,
+  and the work goes on in the same session;
+  a change wider than its specs is split,
+  the part beyond them becoming a change of its own.
+  Work on `develop` that will not finish in its session
+  first moves to `feature/<id>`,
+  as `git flow feature start <id>` takes the uncommitted work along.
+- **A `feature/` or `bugfix/` branch may be rebased onto `develop`
+  and force-pushed;
+  no other branch ever is.**

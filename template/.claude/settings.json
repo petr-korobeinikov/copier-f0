@@ -5,6 +5,18 @@
   },
   "permissions": {
     "deny": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/rules/collaborating.md)",
+      "Edit(/.claude/rules/committing.md)",
+      "Edit(/.claude/rules/documenting.md)",
+      "Edit(/.claude/rules/engineering.md)",
+      "Edit(/.claude/rules/housekeeping.md)",
+      "Edit(/.claude/rules/implementing.md)",
+      "Edit(/.claude/rules/planning.md)",
+      "Edit(/.claude/rules/regenerating.md)",
+      "Edit(/.claude/rules/researching.md)",
+      "Edit(/.claude/rules/tooling.md)",
+      "Edit(/.claude/rules/wording.md)",
       "Edit(/.agents/skills/openspec/**)",
       "Edit(/.agents/skills/openspec-*/**)",
       "Edit(/.agents/skills/.openspec-target)",
