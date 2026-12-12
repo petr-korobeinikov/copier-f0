@@ -1,0 +1,69 @@
+actionlint_version:
+    type: str
+    default: "1.7.12"
+    when: false
+
+act_version:
+    type: str
+    default: "0.2.98"
+    when: false
+
+git_cliff_version:
+    type: str
+    default: "2.14.2"
+    when: false
+
+node_version:
+    type: str
+    default: "26.13.1"
+    when: false
+
+git_flow_next_version:
+    type: str
+    default: "2.1.0"
+    when: false
+
+prek_version:
+    type: str
+    default: "0.5.12"
+    when: false
+
+openspec_version:
+    type: str
+    default: "2.3.0"
+    when: false
+
+shellcheck_version:
+    type: str
+    default: "0.11.0"
+    when: false
+
+uv_version:
+    type: str
+    default: "0.13.10"
+    when: false
+
+ufbt_version:
+    type: str
+    default: "0.2.6"
+    when: false
+
+ufbt_python_version:
+    type: str
+    default: "3.15.2"
+    when: false
+
+zensical_version:
+    type: str
+    default: "0.1.6"
+    when: false
+
+zensical_python_version:
+    type: str
+    default: "3.15.2"
+    when: false
+
+flipper_sdk_version:
+    type: str
+    default: "1.5.1"
+    when: false

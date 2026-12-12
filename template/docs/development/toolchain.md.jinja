@@ -16,7 +16,7 @@ after `mise run setup`, `clion .` opens the project.
 from the graph `mise.lock` and `.mise/locks/` record, wheels only,
 and refuses a graph that is missing or edited.
 
-ufbt runs from its own venv on Python 3.15.2, with no `pip`,
+ufbt runs from its own venv on Python {{ ufbt_python_version }}, with no `pip`,
 and adds nothing to that runtime.
 Neither the runtime, the venv's `python` nor the toolchain's `bin` reaches `PATH`,
 and ufbt fails outside the project.

@@ -1,3 +1,8 @@
+# https://copier.readthedocs.io/en/stable/configuring/
+---
+!include versions.yml
+---
+_min_copier_version: "9.19.1"
 _subdirectory: template
 _preserve_symlinks: true
 # An update re-applies the project's own changes as a text diff, which loses a binary's,

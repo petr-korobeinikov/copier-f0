@@ -1,0 +1,34 @@
+# https://mise.jdx.dev/configuration.html
+[settings]
+disable_backends = ["ubi", "asdf"]
+lockfile = true
+
+[tool_config]
+locked = true
+
+[tools]
+actionlint = "{{ actionlint_version }}"
+git-cliff = "{{ git_cliff_version }}"
+node = "{{ node_version }}"
+"aqua:astral-sh/uv" = "{{ uv_version }}"
+"aqua:gittower/git-flow-next" = "{{ git_flow_next_version }}"
+"aqua:j178/prek" = "{{ prek_version }}"
+"aqua:koalaman/shellcheck" = "{{ shellcheck_version }}"
+"aqua:nektos/act" = "{{ act_version }}"
+"npm:@fission-ai/openspec" = "{{ openspec_version }}"
+"pypi:ufbt" = { version = "{{ ufbt_version }}", python = "{{ ufbt_python_version }}" }
+"pypi:zensical" = { version = "{{ zensical_version }}", python = "{{ zensical_python_version }}" }
+
+[env]
+OPENSPEC_TELEMETRY = "0"
+# Also skips git-cliff's update check on crates.io, which its docs leave out.
+GIT_CLIFF_OFFLINE = "true"
+PYTHONPATH = false               # would shadow a tool's own packages
+PYTHONHOME = false               # would redirect or break the interpreter
+PIP_REQUIRE_VIRTUALENV = "true"  # pip refuses to install outside a venv
+UV_PYTHON_DOWNLOADS = "never"    # uv cannot fetch a CPython of its own
+# Bytecode goes to the git-ignored .cache/, not to a __pycache__ beside each source.
+PYTHONPYCACHEPREFIX = "{{ '{{' }}config_root{{ '}}' }}/.cache/pycache"
+UFBT_HOME = "{{ '{{' }}config_root{{ '}}' }}/.ufbt"
+CCACHE_DISABLE = "1"
+FLIPPER_SDK_VERSION = "{{ flipper_sdk_version }}"

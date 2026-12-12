@@ -1,3 +1,5 @@
+# Every tool's cache, such as PYTHONPYCACHEPREFIX in mise.toml.
+/.cache/
 .ufbt/
 dist/
 .vscode/

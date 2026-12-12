@@ -365,10 +365,10 @@ checksum = "sha256:e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-win-x64.zip"
 
 [[tools."npm:@fission-ai/openspec"]]
-version = "2.2.0"
-aube = { path = ".mise/locks/npm-fission-ai-openspec/2.2.0", digest = "sha256:07ca346080a2758eda6ba0ef67ecd7083b06da27f41250ba2b5d6826b233e144" }
+version = "2.3.0"
+aube = { path = ".mise/locks/npm-fission-ai-openspec/2.3.0", digest = "sha256:029ea898fd1d24dd9d3b36992b2b7197d7a1ce76bce5cfd0b8e04d8575a896f2" }
 backend = "npm:@fission-ai/openspec"
-specifiers = ["2.2.0"]
+specifiers = ["2.3.0"]
 
 [[tools."pypi:ufbt"]]
 version = "0.2.6"
@@ -380,10 +380,10 @@ uv = { path = ".mise/locks/pypi-ufbt/0.2.6~a0225876", digest = "sha256:d5a300bde
 python = "3.15.2"
 
 [[tools."pypi:zensical"]]
-version = "0.1.3"
+version = "0.1.6"
 backend = "pypi:zensical"
-specifiers = ["0.1.3"]
-uv = { path = ".mise/locks/pypi-zensical/0.1.3~6a01fb2c", digest = "sha256:be7cd4fcb5c1e7232f5501c515194703203db3d8e488427404737df72e334bd4" }
+specifiers = ["0.1.6"]
+uv = { path = ".mise/locks/pypi-zensical/0.1.6~6a01fb2c", digest = "sha256:bbf3b1c27bfdcdbd7c4695af46ee0f1df6dc27e3f50a18a4164d377283ec896e" }
 
 [tools."pypi:zensical".options]
 python = "3.15.2"

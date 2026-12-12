@@ -12,7 +12,7 @@
             <map>
               <entry key="HOME" value="$PROJECT_DIR$/.ufbt" />
               <entry key="PYTHONNOUSERSITE" value="1" />
-              <entry key="PYTHONPYCACHEPREFIX" value="$PROJECT_DIR$/.ufbt/pycache" />
+              <entry key="PYTHONPYCACHEPREFIX" value="$PROJECT_DIR$/.cache/pycache" />
             </map>
           </option>
           <option name="executable" value="$PROJECT_DIR$/.ufbt/toolchain/arm64-darwin/bin/arm-none-eabi-gdb-py3" />

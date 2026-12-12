@@ -33,8 +33,9 @@ GIT_CONFIG_COUNT=1 \
     mise exec -- copier update --skip-answered --vcs-ref=HEAD /absolute/path/to/project
 ```
 
-A tool's version in `template/mise.toml` changes together with
-`template/mise.lock` and `template/.mise/locks/`,
+A tool's version lives in `versions.yml` alone,
+and the template renders it wherever it is named.
+It changes together with `template/mise.lock` and `template/.mise/locks/`,
 written by `mise lock` in a generated project and carried back.
 
 ## CI
