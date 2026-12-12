@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026.12.2 — 2026-12-12
+
+### 🚀 Features
+
+- Check specs, docs and a bare subject at commit (`0d92f32`)
+- Set up at copy, rewrite the openspec skills on update (`4f07c03`)
+- Add the domain page and the full markdown set (`677b94d`)
+
+### 🚜 Refactor
+
+- Move the docs tasks into docs/ (`e0c09fd`)
+- Align names, indents and config headers (`96a7f0c`)
+- [**breaking**] Move the process into rules the template owns (`ca36379`)
+- Slim the openspec config to scope, writing and domain (`c7b5edd`)
+
+### 📚 Documentation
+
+- Align the readmes, contributing and security (`8942b6f`)
+- *(readme)* Warn vibe coders off the template (`7751bcb`)
+
+### ⚙️ Miscellaneous Tasks
+
+- Pin tools in one registry, bump openspec and zensical (`6aad478`)
+- Drop retold comments in the tasks (`d00bc5f`)
+
+### 🎨 Styling
+
+- Indent shell scripts by two spaces and split them into steps (`5882e58`)
+
 ## 2026.12.1 — 2026-12-08
 
 ### 🚀 Features
