@@ -1,27 +1,66 @@
-<div align="center">
-
 # {{ app_name }}
 
-{{ app_description }}
+> {{ app_description }}
 
-[Documentation]({{ docs_url }})
+A Flipper Zero app,
+built by [ufbt {{ ufbt_version }}](https://github.com/flipperdevices/flipperzero-ufbt/blob/v{{ ufbt_version }}/README.md)
+against the Flipper SDK {{ flipper_sdk_version }}.
+Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
+driven from Claude Code via the `openspec` and `openspec-*` skills —
+no other AI-tool integration.
+The toolchain is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
 
-</div>
+## Get Started
 
-## Installation
-
-With [mise](https://mise.jdx.dev), the Flipper unlocked on USB:
+`copier copy` did this for the generated project;
+a fresh clone needs it once, on macOS:
 
 ```shell
 mise trust
 mise install
 mise run setup
-mise run launch
+mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
 ```
 
-## Contributing
+`mise run setup` sets up git-flow from `.gitflow`, installs the hooks,
+deploys the pinned SDK and builds the app once.
+The last line installs the agent skills into `.claude/skills/`,
+which are not committed;
+re-run it to update them.
 
-See [Contributing]({{ docs_url }}contributing/workflow/).
+With the Flipper on USB and unlocked,
+`mise run launch` builds the app, uploads it and starts it.
+
+## Workflow
+
+The process is set in `.claude/rules/`
+and runs on
+[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs):
+how a change is planned, where it is built and how it lands.
+
+Browse specs and changes with `mise exec -- openspec view`.
+
+## Docs
+
+The project's docs, the domain among them, are a site built from `docs/`
+and published at <{{ docs_url }}>;
+`mise run docs:serve` serves it on this machine,
+and `mise tasks ls` lists the rest.
+
+## Hooks
+
+The checks before a commit are set in `prek.toml`
+and run by
+[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs).
+
+```shell
+mise exec -- prek install
+mise exec -- prek run --all-files
+```
+
+Re-run `prek install` after a prek upgrade:
+the git hooks pin the path of the prek binary they were installed from,
+and that path carries the version.
 
 ## License
 

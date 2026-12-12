@@ -3,18 +3,20 @@
 ## Supported Versions
 
 Only the latest release of the template receives security fixes.
-A generated project takes a fix by `copier update`,
-as [Update a project](README.md#update-a-project) says.
+A generated project takes a fix with `copier update`,
+as [Update a Project](README.md#update-a-project) shows.
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately
-through GitHub's [private vulnerability reporting][report].
-Do not open a public issue for security problems.
-This covers the template and what it puts into a generated project:
-its toolchain setup, hooks, CI and release.
+Report a vulnerability privately
+through GitHub's [private vulnerability reporting][report];
+do not open a public issue.
 
-You can expect an initial response within a few days.
+This covers the template and what it puts into a generated project:
+the toolchain setup, the hooks, CI and the release.
+The generated project's own policy is its `SECURITY.md`.
+
+Expect a first response within a few days.
 This is a personal project,
 so fixes are best-effort.
 
@@ -41,13 +43,11 @@ the script stops and prints the commands that finish the setup by hand;
 generation still succeeds.
 A failed skills install only warns,
 and the script goes on.
-The generated project's own policy is its `SECURITY.md`.
 
 ## Dependency Security Posture
 
-Copier is this repository's only tool.
-It is pinned in `mise.toml`
-and installs from the dependency graph committed in `.mise/locks/`,
-every package pinned by its hash,
-into a venv of its own on a private Python.
-A bump is audited and lands as a change of its own.
+- Every tool is pinned in `mise.toml` and `mise.lock`.
+- Copier installs from the dependency graph committed in `.mise/locks/`,
+  every package pinned by its hash, into a venv of its own on a private Python;
+  so do ufbt and Zensical in a generated project.
+- A bump is audited and lands as a change of its own.

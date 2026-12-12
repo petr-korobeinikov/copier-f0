@@ -4,24 +4,42 @@
 [![release](https://img.shields.io/github/v/release/petr-korobeinikov/copier-f0)](https://github.com/petr-korobeinikov/copier-f0/releases/latest)
 [![license](https://img.shields.io/github/license/petr-korobeinikov/copier-f0)](LICENSE)
 
-A [Copier](https://copier.readthedocs.io/) template for a Flipper Zero app.
-The project you get has ufbt with a pinned SDK, host tests, CLion,
-OpenSpec, git-flow, prek hooks, CI, a docs site and a release task.
-
-You need macOS and [mise](https://mise.jdx.dev/).
-mise installs the rest, Copier included.
+A [Copier](https://copier.readthedocs.io/) template
+for a Flipper Zero app,
+developed spec-driven on [OpenSpec](https://github.com/Fission-AI/OpenSpec)
+and driven through Claude Code.
 
 > [!IMPORTANT]
 > For most vibe-coded apps of a single file, this template is overkill.
 > Its rules are strict:
 > every change is planned as an OpenSpec change before its code is written,
-> a session either plans or implements,
+> the plan is reviewed before any code,
 > and nothing is committed before its diff is reviewed.
 > It does not suit vibe coding with one-shot prompts.
 
-## Create a project
+## Features
 
-Clone this repository: Copier is pinned in it.
+| Part | In the generated project |
+|---|---|
+| App | a C app built by [ufbt](https://github.com/flipperdevices/flipperzero-ufbt) against a pinned Flipper SDK, host tests, clang-tidy |
+| CLion | the compilation database, run configurations and a debug profile for the device |
+| OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
+| Rules | `.claude/rules/` for how a session works; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain, which `CLAUDE.md` imports |
+| Toolchain | ufbt, Node, the OpenSpec CLI, Zensical, git-flow-next, prek and the rest, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
+| Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
+| Hooks | [prek](https://prek.j178.dev/): file hygiene, shellcheck, OpenSpec validation, the docs site's strict build, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
+| Docs | a [Zensical](https://zensical.org/) site built from `docs/` and published on GitHub Pages |
+| CI and release | GitHub Actions, run locally through act; `mise run release` cuts a `MAJOR.MINOR` release, and its tag prepares the Flipper Apps Catalog submission |
+| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), installed into `.claude/skills/` and not committed |
+
+## Requirements
+
+macOS and [mise](https://mise.jdx.dev).
+mise installs everything else, Copier included.
+
+## Create a Project
+
+Clone this repository, which pins Copier:
 
 ```shell
 git clone https://github.com/petr-korobeinikov/copier-f0.git
@@ -36,13 +54,15 @@ Generate the project:
 mise exec -- copier copy --trust gh:petr-korobeinikov/copier-f0 ../f0-my-app
 ```
 
-Copier asks about the app and its license.
+Copier asks about the app and its license,
+then runs `copier/setup.sh` in the new project.
+The script installs the toolchain, the agent skills and every OpenSpec workflow skill,
+sets up git with git-flow and the hooks,
+and deploys the pinned Flipper SDK with the app built on it.
+`--trust` is what lets Copier run it;
+[SECURITY.md](SECURITY.md#what-generating-runs) lists every command it runs.
+If a step fails, the script prints the commands that finish the setup by hand.
 If you pick Other as the license, add your own `LICENSE` file.
-Then it sets the project up:
-the tools, the agent skills and every OpenSpec workflow skill,
-git with git-flow and the hooks,
-and the pinned Flipper SDK with the app built on it.
-A step that fails prints the commands that finish the setup by hand.
 
 Make the first commit:
 
@@ -54,24 +74,29 @@ git commit -m "chore: generate from copier-f0"
 
 The commit lands on `develop`.
 
-## Update a project
+## Update a Project
 
-Commit everything in the project.
-Then, in the `copier-f0` clone:
+Commit everything in the project first.
+Then, in the template's clone:
 
 ```shell
 git pull
 mise install
 GIT_CONFIG_COUNT=1 \
-    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
-    GIT_CONFIG_VALUE_0=normal \
-    mise exec -- copier update --skip-answered --trust "$(cd ../f0-my-app && pwd -P)"
+  GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+  GIT_CONFIG_VALUE_0=normal \
+  mise exec -- copier update --trust --skip-answered "$(cd ../f0-my-app && pwd -P)"
 ```
 
-Copier asks only the new questions,
+Copier asks only new questions,
 and after the merge it rewrites the OpenSpec skills in the project.
 If it reports a conflict, find the `<<<<<<<` markers in the files and fix them by hand:
 the hooks won't commit them.
+
+The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
+an update rewrites them, so a project keeps its own rules in `.claude/rules/project-*.md`.
+A project that edited `CLAUDE.md` before the rules moved out of it
+gets one conflict there and moves its lines to such a file.
 
 Check the project and commit:
 
@@ -90,10 +115,22 @@ git commit -m "chore: update from copier-f0"
 
 - Copier takes the new template from GitHub;
   the clone only gives it Copier's pinned version.
-- Copier refuses to rewrite the OpenSpec skills without `--trust`.
+- Copier refuses to rewrite the OpenSpec skills without `--trust`;
+  `copier/setup.sh` runs only on `copier copy`.
 - Copier fails on a path with `..`, so the path is made absolute.
 - Where git's `status.showUntrackedFiles` is `all`,
-  the SDK's files overflow Copier's call to git;
-  the `GIT_CONFIG_*` variables turn it back to `normal`.
+  each ignored file of the project becomes an argument of Copier's call to git,
+  and the SDK's files alone overflow the system's argument limit;
+  the `GIT_CONFIG_*` variables turn it back to `normal` for this run.
 
 </details>
+
+## Contributing and Security
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to check a change, CI and releases.
+- [SECURITY.md](SECURITY.md):
+  how to report a vulnerability and what generating runs.
+
+## License
+
+[MIT](LICENSE).
