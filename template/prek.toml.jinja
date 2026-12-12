@@ -1,0 +1,103 @@
+# https://github.com/j178/prek/blob/v{{ prek_version }}/docs/configuration.md
+default_install_hook_types = ["pre-commit", "commit-msg"]
+# On every stage, mixed-line-ending would rewrite the commit message.
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "mixed-line-ending", args = ["--fix", "auto"] },
+  # Markdown pays for a trailing double space: there it is a hard line break, not dirt.
+  { id = "trailing-whitespace", args = ["--markdown-linebreak-ext", "md"] },
+  { id = "end-of-file-fixer" },
+  # `copier update` leaves conflict markers outside a git merge.
+  { id = "check-merge-conflict", args = ["--assume-in-merge"] },
+  { id = "check-added-large-files" },
+  { id = "check-case-conflict" },
+  { id = "detect-private-key" },
+  # compile_commands.json points at the build's output in .vscode/, so it dangles in every unbuilt checkout.
+  { id = "check-symlinks", exclude = '^compile_commands\.json$' },
+  { id = "destroyed-symlinks" },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "check-json" },
+  { id = "check-xml" },
+]
+
+# The hooks run outside any shell mise has activated, so mise puts the pinned tools on PATH.
+[[repos]]
+repo = "local"
+
+# prek tells the extensionless tasks under .mise/tasks/ by their shebang.
+[[repos.hooks]]
+id = "shellcheck"
+name = "shellcheck"
+language = "system"
+entry = "mise exec -- shellcheck"
+types = ["shell"]
+
+[[repos.hooks]]
+id = "openspec-specs"
+name = "openspec specs (strict)"
+description = "Fix the spec openspec validate names"
+language = "system"
+entry = "mise exec -- openspec validate --specs --strict --no-interactive"
+files = '^openspec/'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "openspec-archived"
+name = "openspec archived changes (every task ticked)"
+description = "Finish the tasks the archived change left unticked"
+language = "system"
+entry = "mise exec -- openspec validate --archived --no-interactive"
+files = '^openspec/changes/archive/'
+pass_filenames = false
+
+# The strict build fails on any warning, a link to a missing page among them.
+# It builds the whole site, so it takes no filenames.
+[[repos.hooks]]
+id = "zensical"
+name = "zensical (the docs/ site builds strictly)"
+description = "Fix what the build names, such as a link to a missing page"
+language = "system"
+entry = "mise run docs:build"
+files = '^(docs/|zensical\.toml$)'
+pass_filenames = false
+
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "deny-pattern"
+name = "specs (no dp, sp, px or pt values)"
+description = "Name the board or constant instead of the value; state the scenario as a relation"
+files = '^openspec/(specs|changes/.+/specs)/'
+args = ['\b\d+(\.\d+)?\s?(dp|sp|px|pt)\b', '\b\d+\s?(x|×|by)\s?\d+\s?(dp|pt)\b']
+
+# A subject over 72 characters wraps in `git log --oneline`.
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "deny-pattern"
+name = "commit subject (72 characters at most)"
+description = "Shorten the subject"
+stages = ["commit-msg"]
+args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*[^#\n][^\n]{71}[^\n]*\S']
+
+[[repos.hooks]]
+id = "deny-pattern"
+name = "commit subject (Conventional Commits)"
+description = "Write the subject as type(scope): description, as in feat(catalog): add a filter"
+stages = ["commit-msg"]
+args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*(?![a-z]+(?:\([^()\n]+\))?!?: \S|Merge |Revert "|(?:fixup|squash|amend)! )[^#\n]']
+
+# A message is checked before git's cleanup: `#` lines and, with `-v`, the diff below the scissors line
+# are still in it. The one body line git writes itself, on `git revert`, passes.
+[[repos.hooks]]
+id = "deny-pattern"
+name = "commit message (subject alone)"
+description = "Drop every line after the subject: no body, no trailers"
+stages = ["commit-msg"]
+args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*[^#\n][^\n]*(?:\n(?:[ \t]*|#(?! -{24} >8 -{24}$)[^\n]*|This reverts commit [0-9a-f]{40,64}\.))*\n(?!#|This reverts commit [0-9a-f]{40,64}\.$)[^\n]*\S']

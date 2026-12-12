@@ -143,13 +143,7 @@ lowercase after the prefix,
 without a closing period,
 72 characters at most and 50 where it can be.
 
-A commit carries no body:
-the message is the subject line alone,
-and trailers, if any, follow it after a blank line.
-No line credits an AI agent or model in any form —
-no `Co-Authored-By:` trailer for a machine address,
-no "Generated with" line;
-every other trailer is allowed.
+A commit message is its subject alone: no body, no trailers.
 
 A release is named by a counter, `MAJOR.MINOR`:
 the first is `0.1`, and each one after it raises `MINOR` by one.
