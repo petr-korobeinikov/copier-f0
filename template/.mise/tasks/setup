@@ -1,28 +1,9 @@
 #!/bin/sh
-#MISE description="Set up git-flow, the prek hooks and the pinned Flipper SDK, at the project's birth and in every fresh clone"
+# https://mise.jdx.dev/tasks/file-tasks.html
+#MISE description="""\
+#MISE   Set up git-flow, the prek hooks and the pinned Flipper SDK, \
+#MISE   at the project's birth and in every fresh clone"""
 set -eu
-
-if [ "$(uname -s)" != Darwin ]; then
-    echo "setup: sandbox-exec exists on Darwin only" >&2
-    exit 1
-fi
-
-# A fresh clone holds only the branch it checked out, and `init` would lay the other base
-# branch down at HEAD and check it out: one that origin holds is taken from there first.
-for branch in main develop; do
-    if ! git show-ref --verify --quiet "refs/heads/$branch" &&
-        git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
-        git branch --quiet --track "$branch" "origin/$branch"
-    fi
-done
-
-# `init --force` lays down main and develop and leaves .gitflow untouched;
-# `config sync` copies the committed model into .git/config, which a clone does not carry.
-git flow init --force --preset=classic --defaults
-git flow config sync
-
-# Wires the pre-commit and commit-msg hooks prek.toml names into .git/hooks.
-prek install
 
 # The SDK is deployed under a write-deny sandbox: writes land only in the project and temp.
 root=$(pwd -P)
@@ -30,40 +11,95 @@ profile='(version 1)(allow default)(deny file-write*)
 (allow file-write* (subpath (param "root")) (subpath "/private/tmp")
   (subpath "/private/var/folders") (subpath "/dev"))'
 
+refuse() {
+  echo "setup: $1" >&2
+  exit 1
+}
+
 contained() {
-    sandbox-exec -D root="$root" -p "$profile" "$@"
+  sandbox-exec -D root="$root" -p "$profile" "$@"
+}
+
+require_darwin() {
+  [ "$(uname -s)" = Darwin ] || refuse "sandbox-exec exists on Darwin only"
+}
+
+# A fresh clone holds only the branch it checked out, and `init` would lay the other base
+# branch down at HEAD and check it out: one that origin holds is taken from there first.
+track_base_branches() {
+  for branch in main develop; do
+    if ! git show-ref --verify --quiet "refs/heads/$branch" &&
+      git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+      git branch --quiet --track "$branch" "origin/$branch"
+    fi
+  done
+}
+
+# `init --force` lays down main and develop and leaves .gitflow untouched;
+# `config sync` copies the committed model into .git/config, which a clone does not carry.
+init_git_flow() {
+  git flow init --force --preset=classic --defaults
+  git flow config sync
+}
+
+# Wires the pre-commit and commit-msg hooks prek.toml names into .git/hooks.
+install_hooks() {
+  prek install
 }
 
 # A sandbox that stopped denying would let every check below pass.
-probe="$HOME/.ufbt_setup_probe"
-if contained /usr/bin/touch "$probe" 2>/dev/null; then
+require_denying_sandbox() {
+  probe="$HOME/.ufbt_setup_probe"
+  if contained /usr/bin/touch "$probe" 2>/dev/null; then
     rm -f "$probe"
-    echo "setup: sandbox-exec no longer denies writes" >&2
-    exit 1
-fi
+    refuse "sandbox-exec no longer denies writes"
+  fi
+}
 
 # macOS 27 logs no denials, so a swallowed one shows only as a write to this HOME.
-home=$(mktemp -d)
-trap 'rm -rf "$home"' EXIT
+isolate_home() {
+  home=$(mktemp -d)
+  trap 'rm -rf "$home"' EXIT
+}
 
-HOME="$home" contained ufbt update --branch "$FLIPPER_SDK_VERSION"
+deploy_sdk() {
+  HOME="$home" contained ufbt update --branch "$FLIPPER_SDK_VERSION"
+}
 
 # The SDK ships this file with a trailing blank line, and `ufbt lint` copies it over the
 # tracked one: only the source can keep the repository's single final newline.
-format="$UFBT_HOME/current/scripts/ufbt/project_template/.clang-format"
-contents=$(cat "$format")
-printf '%s\n' "$contents" > "$format"
+trim_clang_format() {
+  format="$UFBT_HOME/current/scripts/ufbt/project_template/.clang-format"
+  contents=$(cat "$format")
+  printf '%s\n' "$contents" > "$format"
+}
 
-HOME="$home" contained ufbt
-version=$(HOME="$home" contained ufbt status version)
+build_app() {
+  HOME="$home" contained ufbt
+  version=$(HOME="$home" contained ufbt status version)
+}
 
-if [ -n "$(ls -A "$home")" ]; then
+require_untouched_home() {
+  if [ -n "$(ls -A "$home")" ]; then
     echo "setup: wrote to HOME:" >&2
     ls -A "$home" >&2
     exit 1
-fi
+  fi
+}
 
-if [ "$version" != "$FLIPPER_SDK_VERSION" ]; then
-    echo "setup: SDK $version deployed, $FLIPPER_SDK_VERSION pinned" >&2
-    exit 1
-fi
+require_pinned_sdk() {
+  [ "$version" = "$FLIPPER_SDK_VERSION" ] \
+    || refuse "SDK $version deployed, $FLIPPER_SDK_VERSION pinned"
+}
+
+require_darwin
+track_base_branches
+init_git_flow
+install_hooks
+require_denying_sandbox
+isolate_home
+deploy_sdk
+trim_clang_format
+build_app
+require_untouched_home
+require_pinned_sdk

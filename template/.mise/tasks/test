@@ -1,34 +1,54 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Build and run the host tests"
 set -eu
 
-dir=$(mktemp -d)
-trap 'rm -rf "$dir"' EXIT
+make_build_dir() {
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+}
 
-# Files under test/ at any depth; here-documents, unlike pipes, keep the loops in this shell.
-fakes=$(find test -type f -name '*_fake.c' | sort)
-tests=$(find test -type f -name '*_test.c' | sort)
+find_files() {
+  fakes=$(find test -type f -name '*_fake.c' | sort)
+  tests=$(find test -type f -name '*_test.c' | sort)
+}
 
-# A test links every fake there is.
-set --
-while IFS= read -r fake; do
+# test/<path>_test.c tests src/core/<path>.c, linked with the fakes passed after it. The SDK's
+# warning flags, plus the sanitizers the device cannot run.
+run_test() {
+  test=$1
+  shift
+  unit=${test#test/}
+  unit=${unit%_test.c}
+
+  mkdir -p "$(dirname "$dir/$unit")"
+  cc \
+    -Wall -Wextra -Werror -Wredundant-decls -Wdouble-promotion -Wundef \
+    -fsanitize=address,undefined -fno-sanitize-recover=all -g \
+    -Isrc/core -Itest \
+    -o "$dir/$unit" \
+    "src/core/$unit.c" "$test" "$@"
+  "$dir/$unit"
+}
+
+# A test links every fake there is; here-documents, unlike pipes, keep the loops in this shell.
+run_tests() {
+  set --
+  while IFS= read -r fake; do
     [ -n "$fake" ] || continue
     set -- "$@" "$fake"
-done <<EOF
+  done <<EOF
 $fakes
 EOF
 
-# test/<path>_test.c tests src/core/<path>.c. The SDK's warning flags, plus the sanitizers
-# the device cannot run.
-while IFS= read -r test; do
+  while IFS= read -r test; do
     [ -n "$test" ] || continue
-    unit=${test#test/}
-    unit=${unit%_test.c}
-    mkdir -p "$(dirname "$dir/$unit")"
-    cc -Wall -Wextra -Werror -Wredundant-decls -Wdouble-promotion -Wundef \
-        -fsanitize=address,undefined -fno-sanitize-recover=all -g \
-        -Isrc/core -Itest -o "$dir/$unit" "src/core/$unit.c" "$test" "$@"
-    "$dir/$unit"
-done <<EOF
+    run_test "$test" "$@"
+  done <<EOF
 $tests
 EOF
+}
+
+make_build_dir
+find_files
+run_tests

@@ -1,3 +1,4 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Build the documentation site into .site/"
 exec zensical build --strict --clean

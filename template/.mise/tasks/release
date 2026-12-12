@@ -1,81 +1,108 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Cut a release from develop and push it to origin"
 set -eu
 
 refuse() {
-    echo "release: $1" >&2
-    exit 1
+  echo "release: $1" >&2
+  exit 1
+}
+
+# A published tag is final, so every check runs before a branch or a file is touched.
+require_next_name() {
+  echo "$name" | grep -Eqx '(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)' || refuse "$name is not MAJOR.MINOR"
+
+  latest=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
+  if [ -z "$latest" ]; then
+    next=0.1
+  else
+    latest=${latest#v}
+    next="${latest%%.*}.$((${latest#*.} + 1))"
+  fi
+  [ "$name" = "$next" ] || refuse "the next release is $next, not $name"
+}
+
+# An untracked source would be built into the release, since application.fam globs *.c*.
+require_clean_develop() {
+  branch=$(git symbolic-ref --short -q HEAD || true)
+  [ "$branch" = develop ] || refuse "run it on develop, not ${branch:-a detached HEAD}"
+  [ -z "$(git status --porcelain)" ] || refuse "the worktree is not clean"
+}
+
+# The Flipper Apps Catalog takes no app without a screenshot.
+require_screenshot() {
+  ls asset/screenshot/*.png > /dev/null 2>&1 \
+    || refuse "asset/screenshot/ holds no .png from qFlipper"
+}
+
+# The tree was clean, so the hard reset drops only this run's writes.
+undo() {
+  status=$?
+  rm -rf "$dir"
+  git reset -q --hard
+  git clean -fq -- CHANGELOG.md .catalog/changelog.md
+  git checkout -q develop
+  git branch -q -D "release/$name"
+  exit "$status"
+}
+
+# Below fap_category, where ufbt's template keeps it; cat keeps the file's mode, which mv
+# would take from the temporary file.
+set_fap_version() {
+  awk -v line="    fap_version=\"$name\"," '
+    /^[ \t]*fap_version=/ { next }
+    { print }
+    /^[ \t]*fap_category=/ { print line }
+  ' application.fam > "$dir/application.fam"
+  [ "$(grep -c '^    fap_version=' "$dir/application.fam")" -eq 1 ] \
+    || refuse "application.fam has no single fap_category line to put fap_version under"
+  cat "$dir/application.fam" > application.fam
+}
+
+# --prepend fails on a missing file, as it is before the first release.
+write_changelogs() {
+  git-cliff --tag "v$name" --output CHANGELOG.md
+
+  touch .catalog/changelog.md
+  git-cliff \
+    --config .catalog/cliff.toml \
+    --unreleased \
+    --tag "v$name" \
+    --prepend .catalog/changelog.md
+}
+
+# The build is the one check the release commit can break.
+commit_release() {
+  ufbt
+  git add application.fam CHANGELOG.md .catalog/changelog.md
+  git commit -m "chore: release $name"
+}
+
+publish() {
+  git flow finish -m "$name"
+  git push --atomic origin main develop "v$name"
 }
 
 [ $# -eq 1 ] || refuse "usage: mise run release <MAJOR.MINOR>"
 name=$1
 
-# A published tag is final, so every check runs before a branch or a file is touched.
-echo "$name" | grep -Eqx '(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)' || refuse "$name is not MAJOR.MINOR"
+require_next_name
+require_clean_develop
+require_screenshot
 
-latest=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
-if [ -z "$latest" ]; then
-    next=0.1
-else
-    latest=${latest#v}
-    next="${latest%%.*}.$((${latest#*.} + 1))"
-fi
-[ "$name" = "$next" ] || refuse "the next release is $next, not $name"
-
-branch=$(git symbolic-ref --short -q HEAD || true)
-[ "$branch" = develop ] || refuse "run it on develop, not ${branch:-a detached HEAD}"
-
-# An untracked source would be built into the release, since application.fam globs *.c*.
-[ -z "$(git status --porcelain)" ] || refuse "the worktree is not clean"
-
-# The Flipper Apps Catalog takes no app without a screenshot.
-ls asset/screenshot/*.png > /dev/null 2>&1 || refuse "asset/screenshot/ holds no .png from qFlipper"
-
+# Without the second trap, an interrupted run would skip the EXIT trap and leave
+# release/<name> behind.
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
-# Without these, an interrupted run would skip the EXIT trap and leave release/<name> behind.
 trap 'exit 1' HUP INT TERM
-
-# The tree was clean, so the hard reset drops only this run's writes.
-undo() {
-    status=$?
-    rm -rf "$dir"
-    git reset -q --hard
-    git clean -fq -- CHANGELOG.md .catalog/changelog.md
-    git checkout -q develop
-    git branch -q -D "release/$name"
-    exit "$status"
-}
 
 git flow release start "$name"
 trap undo EXIT
-
-# Below fap_category, where ufbt's template keeps it.
-awk -v line="    fap_version=\"$name\"," '
-    /^[ \t]*fap_version=/ { next }
-    { print }
-    /^[ \t]*fap_category=/ { print line }
-' application.fam > "$dir/application.fam"
-[ "$(grep -c '^    fap_version=' "$dir/application.fam")" -eq 1 ] \
-    || refuse "application.fam has no single fap_category line to put fap_version under"
-# cat keeps the file's mode, which mv would take from the temporary file.
-cat "$dir/application.fam" > application.fam
-
-git-cliff --tag "v$name" --output CHANGELOG.md
-# --prepend fails on a missing file, as it is before the first release.
-touch .catalog/changelog.md
-git-cliff --config .catalog/cliff.toml --unreleased --tag "v$name" --prepend .catalog/changelog.md
-
-# The build is the one check the release commit can break.
-ufbt
-
-git add application.fam CHANGELOG.md .catalog/changelog.md
-git commit -m "chore: release $name"
+set_fap_version
+write_changelogs
+commit_release
 
 # From here on nothing is undone: `git flow finish --continue` resumes the finish, and the
-# push below is rerun by hand.
+# push is rerun by hand.
 trap 'rm -rf "$dir"' EXIT
-
-git flow finish -m "$name"
-
-git push --atomic origin main develop "v$name"
+publish

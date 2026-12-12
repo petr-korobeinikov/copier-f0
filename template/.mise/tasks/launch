@@ -1,3 +1,4 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Upload the app to the device and start it"
 exec ufbt launch
