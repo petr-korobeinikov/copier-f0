@@ -12,6 +12,7 @@ Copyright (C) {{ copyright_year }} {{ app_author | e }}.
 
 nav = [
   { "Home" = "index.md" },
+  { "Domain" = "domain.md" },
   { "Development" = [
     { "Toolchain" = "development/toolchain.md" },
     { "Build and run" = "development/build-and-run.md" },
@@ -56,7 +57,7 @@ markdown_description = "{{ app_description }}"
 full_output = "llms-full.txt"
 
 [project.plugins.llmstxt.sections]
-Start = ["index.md"]
+Start = ["index.md", "domain.md"]
 Development = [
   "development/toolchain.md",
   "development/build-and-run.md",
@@ -71,11 +72,26 @@ Contributing = [
   "contributing/release.md",
 ]
 
+# This table replaces Zensical's default set: it is that set
+# without math, mermaid and emoji, which load from another host.
 [project.markdown_extensions]
+abbr = {}
 admonition = {}
 attr_list = {}
-tables = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
 toc.permalink = true
-pymdownx.highlight = {}
-# Without the Mermaid fence, which the theme renders from a CDN.
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
 pymdownx.superfences = {}
+pymdownx.tabbed = { alternate_style = true, combine_header_slug = true }
+pymdownx.tasklist = { custom_checkbox = true }
+pymdownx.tilde = {}

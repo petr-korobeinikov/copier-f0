@@ -10,6 +10,8 @@ _preserve_symlinks: true
 # A skip-if-exists path is left out of both the render and that diff (_main.py:505).
 _skip_if_exists:
     - "asset/icon/{{ app_id }}.png"
+    - docs/domain.md
+    - docs/index.md
 _tasks:
     - command: [sh, "{{ _copier_conf.src_path }}/copier/setup.sh"]
       when: "{{ _copier_operation == 'copy' }}"
