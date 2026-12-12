@@ -1,3 +1,4 @@
+# https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
 name: ci
 
 # The generated project's own ci.yml, job by job and step by step, run in a project generated

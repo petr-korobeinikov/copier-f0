@@ -37,8 +37,8 @@ entry = "mise exec -- shellcheck"
 types = ["shell"]
 
 [[repos.hooks]]
-id = "openspec-specs"
-name = "openspec specs (strict)"
+id = "specs"
+name = "specs (strict)"
 description = "Fix the spec openspec validate names"
 language = "system"
 entry = "mise exec -- openspec validate --specs --strict --no-interactive"
@@ -46,8 +46,8 @@ files = '^openspec/'
 pass_filenames = false
 
 [[repos.hooks]]
-id = "openspec-archived"
-name = "openspec archived changes (every task ticked)"
+id = "archived-changes"
+name = "archived changes (every task ticked)"
 description = "Finish the tasks the archived change left unticked"
 language = "system"
 entry = "mise exec -- openspec validate --archived --no-interactive"
@@ -57,8 +57,8 @@ pass_filenames = false
 # The strict build fails on any warning, a link to a missing page among them.
 # It builds the whole site, so it takes no filenames.
 [[repos.hooks]]
-id = "zensical"
-name = "zensical (the docs/ site builds strictly)"
+id = "docs-site"
+name = "docs site (builds strictly)"
 description = "Fix what the build names, such as a link to a missing page"
 language = "system"
 entry = "mise run docs:build"

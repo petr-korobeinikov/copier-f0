@@ -78,12 +78,12 @@ Check the project and commit:
 ```shell
 cd ../f0-my-app
 mise install
-mise run check-workflow
+mise run workflow:check
 git add -A
 git commit -m "chore: update from copier-f0"
 ```
 
-`mise run check-workflow` runs the project's CI locally.
+`mise run workflow:check` runs the project's CI locally.
 
 <details>
 <summary>Why the update command is so long</summary>

@@ -1,3 +1,4 @@
+# https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
 name: generate
 description: Generate a project from the checked-out template into ../project, as a git repository
 
@@ -17,12 +18,12 @@ runs:
     - shell: sh
       run: |
         mise exec -- copier copy --vcs-ref=HEAD --defaults --quiet --trust --skip-tasks \
-            --data 'app_name=Template CI' \
-            --data app_category=Tools \
-            --data 'app_description=Proves the copier-f0 template in CI' \
-            --data app_author=copier-f0 \
-            --data app_weburl=https://github.com/petr-korobeinikov/copier-f0 \
-            . ../project
+          --data 'app_name=Template CI' \
+          --data app_category=Tools \
+          --data 'app_description=Proves the copier-f0 template in CI' \
+          --data app_author=copier-f0 \
+          --data app_weburl=https://github.com/petr-korobeinikov/copier-f0 \
+          . ../project
         cd ../project
         git init --quiet
         git add -A

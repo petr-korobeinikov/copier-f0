@@ -55,7 +55,7 @@ Actions are pinned by commit, mise by version and the tools by `mise.lock`,
 and no cache is restored;
 the runner image, with its `cc` and `gh`, stays unpinned.
 
-`mise run check-workflow` runs these jobs on the Mac through `act`,
+`mise run workflow:check` runs these jobs on the Mac through `act`,
 with no Docker socket, host network or GitHub token in their containers.
 
 `.github/workflows/docs.yml` builds the site on every push to `main`,

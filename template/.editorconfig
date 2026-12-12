@@ -1,3 +1,4 @@
+# https://spec.editorconfig.org/
 root = true
 
 [*]
@@ -13,7 +14,7 @@ tab_width = 4
 # Flipper's .clang-format: ColumnLimit 99.
 max_line_length = 99
 
-[*.{yml,yaml,json,toml}]
+[{*.{yml,yaml,json,toml},.clang-tidy,.clangd}]
 indent_size = 2
 
 [{*.sh,*.bash,.mise/tasks/**}]
@@ -23,3 +24,7 @@ indent_size = 2
 # A trailing double space is a hard line break in Markdown: trimming it would
 # change the rendered output.
 trim_trailing_whitespace = false
+
+[.gitflow*]
+# git-config format, as git flow writes it.
+indent_style = tab

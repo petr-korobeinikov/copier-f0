@@ -1,3 +1,4 @@
+# https://git-cliff.org/docs/configuration
 [changelog]
 # The catalog's Markdown filter refuses backticks and headers past H2, and Python-Markdown
 # opens a list only after a blank line. The oldest release adds no blank line after itself,

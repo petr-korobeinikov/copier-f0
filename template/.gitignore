@@ -1,3 +1,4 @@
+# https://git-scm.com/docs/gitignore
 # Every tool's cache, such as PYTHONPYCACHEPREFIX in mise.toml.
 /.cache/
 .ufbt/

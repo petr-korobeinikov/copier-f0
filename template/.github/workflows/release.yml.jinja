@@ -1,3 +1,4 @@
+# https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
 name: release
 
 on:
@@ -30,8 +31,8 @@ jobs:
           fetch-depth: 0
       - run: |
           grep -Fqx "    fap_version=\"${GITHUB_REF_NAME#v}\"," application.fam || {
-              echo "::error::$GITHUB_REF_NAME: application.fam lacks fap_version=\"${GITHUB_REF_NAME#v}\""
-              exit 1
+            echo "::error::$GITHUB_REF_NAME: application.fam lacks fap_version=\"${GITHUB_REF_NAME#v}\""
+            exit 1
           }
       - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
         with:
@@ -48,12 +49,12 @@ jobs:
       - run: |
           # --draft turns off gh's own refusal of a published Release and its deletion of a draft whose upload failed.
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-              echo "::error::$GITHUB_REF_NAME: a Release exists"
-              exit 1
+            echo "::error::$GITHUB_REF_NAME: a Release exists"
+            exit 1
           fi
           # Without --verify-tag, gh cuts a missing tag from the default branch.
           gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" \
-              --notes-file notes.md dist/{{ app_id }}.fap
+            --notes-file notes.md dist/{{ app_id }}.fap
         env:
           GH_TOKEN: {% raw %}${{ github.token }}{% endraw %}
 
@@ -76,13 +77,13 @@ jobs:
           # set -e ignores a failed substitution in a for list, which would then walk the error body.
           refs=$(gh api "repos/$fork/git/matching-refs/heads/$prefix" --jq '.[].ref')
           for ref in $refs; do
-              # The fork's token stays with the fork.
-              open=$(GH_TOKEN=$REPOSITORY_TOKEN gh api \
-                  "repos/$upstream/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:${ref#refs/heads/}" --jq length)
-              # Deleting the head of an open pull request closes it.
-              if [ "$open" -eq 0 ]; then
-                  gh api --method DELETE "repos/$fork/git/$ref"
-              fi
+            # The fork's token stays with the fork.
+            open=$(GH_TOKEN=$REPOSITORY_TOKEN gh api \
+              "repos/$upstream/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:${ref#refs/heads/}" --jq length)
+            # Deleting the head of an open pull request closes it.
+            if [ "$open" -eq 0 ]; then
+              gh api --method DELETE "repos/$fork/git/$ref"
+            fi
           done
 
           gh api "repos/$fork/git/refs" --silent -f ref="refs/heads/$prefix$name" -f sha="$main"
@@ -91,7 +92,7 @@ jobs:
 
           # In name order, each path a JSON string, which YAML reads as it is.
           screenshots=$(GH_TOKEN=$REPOSITORY_TOKEN gh api "repos/$GITHUB_REPOSITORY/contents/asset/screenshot?ref=$commit" \
-              --jq '[.[] | select(.type == "file" and (.name | endswith(".png")))] | sort_by(.name) | .[] | "  - " + (.path | tojson)')
+            --jq '[.[] | select(.type == "file" and (.name | endswith(".png")))] | sort_by(.name) | .[] | "  - " + (.path | tojson)')
 
           cat > manifest.yml <<EOF
           sourcecode:
@@ -108,13 +109,13 @@ jobs:
 
           # A 404 prints its body as the output, so the exit status alone tells the file is there.
           if blob=$(gh api "repos/$fork/contents/$manifest?ref=$main" --jq .sha); then
-              gh api --method PUT "repos/$fork/contents/$manifest" --silent \
-                  -f message="Update $APP_NAME to $name" -f content="$content" \
-                  -f branch="$prefix$name" -f sha="$blob"
+            gh api --method PUT "repos/$fork/contents/$manifest" --silent \
+              -f message="Update $APP_NAME to $name" -f content="$content" \
+              -f branch="$prefix$name" -f sha="$blob"
           else
-              gh api --method PUT "repos/$fork/contents/$manifest" --silent \
-                  -f message="Add $APP_NAME $name" -f content="$content" \
-                  -f branch="$prefix$name"
+            gh api --method PUT "repos/$fork/contents/$manifest" --silent \
+              -f message="Add $APP_NAME $name" -f content="$content" \
+              -f branch="$prefix$name"
           fi
         env:
           GH_TOKEN: {% raw %}${{ secrets.FLIPPER_APPS_CATALOG_TOKEN }}{% endraw %}

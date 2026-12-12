@@ -24,7 +24,7 @@ mise exec -- copier copy --trust --vcs-ref=HEAD . "$(mktemp -d)/f0-check"
 Copier sets the project up as [Create a project](README.md#create-a-project) says;
 make the first commit, then exercise what the change touches:
 the build, the tests, the hooks, the docs site,
-and CI through `mise run check-workflow`.
+and CI through `mise run workflow:check`.
 A change to how a project updates is checked
 on a project generated before the change and committed,
 from the template's clone:
@@ -47,7 +47,7 @@ written by `mise lock` in a generated project and carried back.
 Its jobs are the generated project's `ci.yml`, job by job and step by step,
 each run in a project that `.github/actions/generate` generates from the commit under test,
 so a change to the project's `ci.yml` is carried into this one.
-`mise run check-workflow`, run in this repository, puts the jobs through act on the Mac;
+`mise run workflow:check`, run in this repository, puts the jobs through act on the Mac;
 Copier takes uncommitted changes there too.
 
 ## Release
