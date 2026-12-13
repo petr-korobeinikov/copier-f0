@@ -10,5 +10,5 @@
 # Harness runtime state, such as scheduled tasks.
 /*.lock
 
-# Agents' worktrees for planning several changes at once.
+# Claude Code's worktrees.
 /worktrees/

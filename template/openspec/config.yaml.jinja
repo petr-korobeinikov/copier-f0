@@ -10,8 +10,8 @@ context: |
 
   A change fits in one head and is checked in one sitting. Content that will
   not fit the budgets in the rules below means the change is split along
-  capability boundaries, and Why says which part comes first; a scenario is
-  never dropped to fit.
+  capability boundaries: the first part stays this change, and the rest goes
+  back to the roadmap; a scenario is never dropped to fit.
 
   A capability is a behavior: its id names a subject of the domain or an
   action of the user (`catalog-browsing`, `subscription-access`), never a UI
@@ -42,10 +42,7 @@ context: |
 
 rules:
   proposal:
-    - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
-    - "Say in one line how hard the change is - relatively simple, complex, or needing very deep study - and why: a simple change is implemented on `develop`, any other on `feature/<id>`."
-    - "Next to it, name the change's rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change writes a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
-    - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
+    - "Name the change's rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change writes a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/committing.md` gives - `feat(catalog): add a price filter`."
     - "A change tied to a tracker task records the task's id as `x-tracker` in its `.openspec.yaml` - `x-tracker: PROJ-32`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
@@ -62,7 +59,6 @@ rules:
     - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name. For the look the source is the design - a board or a constant: sizes, positions, durations and texts live on the boards, in the code's named constants and in design.md. A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
     - "Likewise a requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies; a scenario checks a response by the operation's name and the behavior it observes."
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it. A scenario's THEN states what is observed as an invariant or a relation - inside the screen, overlapping nothing, an order, a count, a state - never a coordinate, a size in pixels or a drawing call."
-    - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
     - "A new capability's `## Purpose` gives the reason and source of a rule from outside the product; a change to an existing capability gives them in its proposal."
     - "A change that removes a capability's last requirement declares `retire_capabilities: true` in its `.openspec.yaml`, or the archive aborts; the main spec holds nothing beyond its title, `## Purpose` and its requirement blocks, and the proposal names the retirement."
     - "In a full change, each spec document runs to 500 words at most."
@@ -80,7 +76,6 @@ rules:
     - "Order tasks test-first: a task that changes business logic opens with the failing test that pins it."
     - "Keep each task independently verifiable - it ends with a green suite, not with work left dangling for the next task."
     - "A task is a step and its check in at most 60 words; its reason lives in the design, and the task points there."
-    - "A count the changes in flight change, such as a test total, is the base plus their deltas, marked expected."
     - "A change whose proposal names a term, an actor or a lasting decision, or whose design marks one, has a task bringing `docs/` in line, in the group whose work brings them, checked by `mise run docs:build` and a read of each page: everything named is defined in the domain's words, with no place in the code."
     - "A full change's tasks run to 600 words as planned, and the notes under a finished task to three lines."
 
