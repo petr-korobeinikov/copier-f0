@@ -2,7 +2,7 @@
 
 Spec-driven development on **OpenSpec**, Claude-only:
 a change is planned as an OpenSpec change before its code is written,
-unless it leaves every spec true.
+unless it is simple and adds, changes or removes no requirement.
 
 The process is in `.claude/rules/`, which loads in every session;
 the rules for OpenSpec's artifacts are in `openspec/config.yaml`,

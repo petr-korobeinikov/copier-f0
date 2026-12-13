@@ -1,15 +1,17 @@
 # Implementing
 
 - **A change reaches `develop` as one commit with all of it:**
-  code, tests, ticked tasks and, when planned,
+  code, tests, checked tasks and, when planned,
   the specs it changes and its archived plan;
   no fix-up, sync or archive commit follows it.
   Its subject is the one the proposal names,
   rewritten with any edit that changes what the change does;
   a change with no plan gets its subject at the commit.
-- **A simple change that leaves every spec true
+- **A simple change that adds, changes or removes no requirement
   needs no plan and is made on `develop`;**
   a planned change is implemented on the branch it was planned on.
+  A value of the look is no requirement:
+  an icon's new picture or a shift of two pixels takes no spec.
 - **A change on `feature/<id>` is applied in a fresh session**
   ([Apply](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/start/quickstart.md#step-4-apply)):
   its reviewed plan is the branch's first commit,

@@ -6,6 +6,8 @@
 - **A session carries one change
   and ends with every file it wrote committed:**
   no session hands uncommitted work to the next.
+  Only a file version control ignores,
+  or one outside the repository, stays uncommitted.
   The plan and the code are one piece of work:
   they travel on one branch and land in one commit.
 - **Nothing is committed to `develop` or to a `feature/` or `bugfix/` branch

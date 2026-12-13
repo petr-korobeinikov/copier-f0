@@ -48,8 +48,8 @@ pass_filenames = false
 
 [[repos.hooks]]
 id = "archived-changes"
-name = "archived changes (every task ticked)"
-description = "Finish the tasks the archived change left unticked"
+name = "archived changes (every task checked)"
+description = "Finish the tasks the archived change left unchecked"
 language = "system"
 entry = "mise exec -- openspec validate --archived --no-interactive"
 files = '^openspec/changes/archive/'
