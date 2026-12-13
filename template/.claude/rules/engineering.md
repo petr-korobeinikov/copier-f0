@@ -72,6 +72,16 @@ and platform-specific code supplies it, never the reverse.
 A header is written for one consumer -
 a second consumer that needs half of it is asking for a second header.
 
+The structure follows
+[Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+and the
+[Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
+it builds on:
+the core reaches the world through ports,
+and adapters fulfill them.
+In C a port is a header and a table of functions,
+and platform-specific code is the adapter behind it.
+
 Types are `PascalCase` and in the singular,
 functions and variables `snake_case`.
 A file's name prefixes its content:
