@@ -15,11 +15,12 @@ context: |
 
   A capability is a behavior: its id names a subject of the domain or an
   action of the user (`catalog-browsing`, `subscription-access`), never a UI
-  element, a screen or a look. How the app looks lives on the design's
-  boards and in the code's named constants. Test data lives in fixtures, and
-  process rules in `.claude/rules/`. None of them is a capability. A spec
-  covers only the behavior a change touches: none is written for code the
-  change leaves alone, and no capability before the change that needs it.
+  element, a screen or a look (`main-button`, `settings-screen`). How the
+  app looks lives on the design's boards and in the code's named constants.
+  Test data lives in fixtures, and process rules in `.claude/rules/`. None
+  of them is a capability. A spec covers only the behavior a change touches:
+  none is written for code the change leaves alone, and no capability before
+  the change that needs it.
 
   ## Writing
 
@@ -27,9 +28,6 @@ context: |
 
   - Concrete over descriptive: a number, a path, a type, a command or an error
     text - not an adjective, and not a summary of one.
-  - Each fact lives in one artifact - why in the proposal, what in the spec,
-    how in the design, steps and results in the tasks - and the others point
-    to it.
   - A decision is one bullet: the choice, the alternative it beat, and the
     reason in one sentence.
   - A table replaces paragraphs whenever the items share fields.
@@ -42,26 +40,24 @@ context: |
 
 rules:
   proposal:
-    - "Name the change's rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change writes a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
+    - "Why gives the problem's evidence in numbers or names."
+    - "Name every unmade decision the change rests on and propose it; a proposal that quietly assumes one is not ready."
+    - "Name the terms and actors the change adds, changes or removes, and the decisions that will outlive it - or say it touches none: each of them lands in `docs/`."
+    - "A rule whose reason lies outside the product - a store, a law, a contract, a company policy - names that source."
+    - "A dependency's audit is a table - version, license, source, known vulnerabilities, transitive artifacts - with prose only for a finding."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/committing.md` gives - `feat(catalog): add a price filter`."
     - "A change tied to a tracker task records the task's id as `x-tracker` in its `.openspec.yaml` - `x-tracker: PROJ-32`."
-    - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
-    - "Name the terms and actors the change adds, changes or removes, and the decisions that will outlive it - or say it touches none: each of them lands in `docs/`. A rule whose reason lies outside the product - a store, a law, a contract, a company policy - names that source."
-    - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."
-    - "A dependency's audit is a table - version, license, source, known vulnerabilities, transitive artifacts - with prose only for a finding."
-    - "A full change's proposal runs to 600 words at most."
+    - "A proposal runs to 600 words at most."
   specs:
     - "A spec uses the terms of `docs/domain.md` word for word, never a synonym."
-    - "A capability id never ends in `-layout` or `-look` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
-    - "A spec over its budget first sheds what is implementation - geometry, components, an API. Only what still will not fit is split along behavior, into its own spec, or its own change when it carries tasks of its own, never a spec per screen."
-    - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
+    - "A spec over its budget first sheds what is implementation - geometry, components, an API - and only then is split along behavior, never per screen."
     - "Each error or edge case a requirement has - an empty input, an expired credential, a repeated request - gets a scenario of its own; a happy path alone is not a spec."
-    - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name. For the look the source is the design - a board or a constant: sizes, positions, durations and texts live on the boards, in the code's named constants and in design.md. A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
-    - "Likewise a requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies; a scenario checks a response by the operation's name and the behavior it observes."
-    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it. A scenario's THEN states what is observed as an invariant or a relation - inside the screen, overlapping nothing, an order, a count, a state - never a coordinate, a size in pixels or a drawing call."
-    - "A new capability's `## Purpose` gives the reason and source of a rule from outside the product; a change to an existing capability gives them in its proposal."
-    - "A change that removes a capability's last requirement declares `retire_capabilities: true` in its `.openspec.yaml`, or the archive aborts; the main spec holds nothing beyond its title, `## Purpose` and its requirement blocks, and the proposal names the retirement."
-    - "In a full change, each spec document runs to 500 words at most."
+    - "A requirement names a value by its key, never the value itself: the value lives in its source. For the look - sizes, positions, durations, texts - the source is the design's boards, the code's named constants or design.md: a board or a constant."
+    - "A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
+    - "A requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies."
+    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it."
+    - "A scenario's THEN states what is observed as an invariant or a relation - inside the screen, overlapping nothing, an order, a count, a state - never a coordinate, a size in pixels or a drawing call."
+    - "A spec document runs to 500 words at most."
   design:
     - "Say which layer the behavior lands in - the core, the UI above it, or platform-specific code."
     - "Anything placed in platform-specific code carries the reason it cannot be shared; being easier to write there is not one."
@@ -69,15 +65,15 @@ rules:
     - "A screen is assembled from UI components that each do one thing and are named for it; a screen written as a single component keeps its seams inside it."
     - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Each new type's role is read where `.claude/rules/engineering.md` says, cited by link in the design, and each new file's, type's and function's name checked against those rules before it enters the design - a name the operator decided included."
-    - "Record a decision only where there was a real alternative, and mark one that will outlive the change - the tasks carry it into `docs/`; a design with none says so in one line instead of filling its sections."
-    - "A full change's design runs to 800 words at most."
+    - "Record a decision only where there was a real alternative, and mark one that will outlive the change - the tasks carry it into `docs/`."
+    - "A design runs to 800 words at most."
   tasks:
     - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan is reviewed."
     - "Order tasks test-first: a task that changes business logic opens with the failing test that pins it."
-    - "Keep each task independently verifiable - it ends with a green suite, not with work left dangling for the next task."
-    - "A task is a step and its check in at most 60 words; its reason lives in the design, and the task points there."
-    - "A change whose proposal names a term, an actor or a lasting decision, or whose design marks one, has a task bringing `docs/` in line, in the group whose work brings them, checked by `mise run docs:build` and a read of each page: everything named is defined in the domain's words, with no place in the code."
-    - "A full change's tasks run to 600 words as planned, and the notes under a finished task to three lines."
+    - "Each task ends with a green suite, not with work left dangling for the next task."
+    - "A task runs to 60 words at most; its reason lives in the design, and the task points there."
+    - "A change that names a term, an actor or a lasting decision has a task bringing `docs/` in line, checked by `mise run docs:build` and a read of each page."
+    - "Tasks run to 600 words as planned, and the notes under a finished task to three lines."
 
 operations:
   apply:
