@@ -1,3 +1,5 @@
+# https://sourceware.org/gdb/current/onlinedocs/gdb.html/Command-Files.html
+
 set confirm off
 set pagination off
 

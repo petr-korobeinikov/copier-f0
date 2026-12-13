@@ -1,5 +1,6 @@
 #!/bin/sh
 # https://mise.jdx.dev/tasks/file-tasks.html
+
 #MISE description="Cut a release from develop and push it to origin"
 set -eu
 

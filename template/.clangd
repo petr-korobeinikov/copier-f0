@@ -1,4 +1,5 @@
 # https://clangd.llvm.org/config
+
 # clang knows no -mword-relocations, which the build hands arm-none-eabi-gcc.
 CompileFlags:
   Remove: [-mword-relocations]

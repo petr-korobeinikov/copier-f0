@@ -1,4 +1,5 @@
 # https://git-cliff.org/docs/configuration
+
 [changelog]
 header = "# Changelog\n"
 # The blank line opens each section and no footer is set:

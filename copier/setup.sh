@@ -1,5 +1,6 @@
 #!/bin/sh
 # https://copier.readthedocs.io/en/stable/configuring/#tasks
+
 # Best-effort: an environment that cannot finish the setup gets a warning, not a failed generation.
 set -u
 

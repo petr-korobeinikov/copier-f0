@@ -1,4 +1,5 @@
 # https://mise.jdx.dev/configuration.html
+
 [settings]
 disable_backends = ["ubi", "asdf"]
 lockfile = true

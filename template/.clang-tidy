@@ -1,4 +1,5 @@
 # https://clang.llvm.org/extra/clang-tidy/
+
 # Each check acts on C, fires alike in the toolchain's clangd and in CLion's, and marks a defect
 # or an accident. A style, a policy and a guess stay out.
 Checks:

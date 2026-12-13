@@ -112,3 +112,9 @@ Code that cannot be read without one is renamed or split at its seam first,
 and commented only if it still cannot.
 A directive to a tool - a shebang, a linter's suppression - is code,
 not a comment, and stays.
+A configuration file or a script whose format takes comments, `.gitignore` included,
+opens with one that links its format's documentation,
+right after a shebang if it has one,
+and a blank line follows it;
+a format that allows no such comment or no blank line there is the exception,
+and so is a file its tool writes or its vendor ships, kept as it comes.

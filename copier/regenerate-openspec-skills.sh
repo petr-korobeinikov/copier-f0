@@ -1,5 +1,6 @@
 #!/bin/sh
 # https://copier.readthedocs.io/en/stable/configuring/#migrations
+
 # Writes every OpenSpec workflow skill into the project, whatever the machine's global OpenSpec profile.
 set -eu
 
