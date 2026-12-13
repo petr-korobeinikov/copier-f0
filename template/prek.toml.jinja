@@ -37,11 +37,11 @@ entry = "mise exec -- shellcheck"
 types = ["shell"]
 
 [[repos.hooks]]
-id = "specs"
-name = "specs (strict)"
-description = "Fix the spec openspec validate names"
+id = "openspec"
+name = "openspec (strict)"
+description = "Fix the change, spec or config openspec validate names"
 language = "system"
-entry = "mise exec -- openspec validate --specs --strict --no-interactive"
+entry = "mise exec -- openspec validate --all --strict --no-interactive"
 files = '^openspec/'
 pass_filenames = false
 

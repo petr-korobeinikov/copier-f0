@@ -16,7 +16,7 @@ and pins no third-party revs.
 At `pre-commit` run the file-hygiene hooks,
 [shellcheck](https://www.shellcheck.net) over every shell script,
 the tasks under `.mise/tasks/` included,
-`openspec validate` over the specs and the archived changes,
+`openspec validate` over the changes, the specs and the archived changes,
 the docs site's strict build,
 and a check that no spec gives a size in `px`.
 actionlint hands shellcheck the workflows' `run` steps.

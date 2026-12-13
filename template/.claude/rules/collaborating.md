@@ -3,7 +3,7 @@
 - **A session starts at the repository root or at the root of its worktree:**
   `.claude/settings.json` loads only from the directory the session starts in,
   so its deny rules do not hold anywhere else.
-- **A session carries one change from its plan to its commit,
+- **A session carries one change
   and ends with every file it wrote committed:**
   no session hands uncommitted work to the next.
   The plan and the code are one piece of work:

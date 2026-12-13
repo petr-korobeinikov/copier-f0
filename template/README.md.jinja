@@ -35,7 +35,7 @@ With the Flipper on USB and unlocked,
 
 The process is set in `.claude/rules/`
 and runs on
-[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs):
+[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs-lab):
 how a change is planned, where it is built and how it lands.
 
 Browse specs and changes with `mise exec -- openspec view`.
@@ -51,7 +51,8 @@ and `mise tasks ls` lists the rest.
 
 The checks before a commit are set in `prek.toml`
 and run by
-[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs).
+[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs);
+`.github/workflows/ci.yml` runs them again on every push and pull request.
 
 ```shell
 mise exec -- prek install

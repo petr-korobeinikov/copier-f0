@@ -1,7 +1,7 @@
 # Planning
 
 - **A change is planned before its code is written,
-  in the same session and on the branch its code will take:**
+  on the branch its code will take:**
   `develop` for a simple change,
   `feature/<id>`,
   started with `git flow feature start <id>` before the proposal,
@@ -10,9 +10,7 @@
   and each artifact follows `openspec instructions <artifact> --change <id>`;
   a problem with no plan yet starts with the `openspec-explore` skill.
   A fact the docs and the code cannot settle is probed before the review,
-  with the operator's yes when the probe runs or writes anything;
-  no task checks an assumption the plan rests on,
-  and none ends in "else replan".
+  with the operator's yes when the probe runs or writes anything.
 - **Before writing,
   the session says how hard the change is, and why, in one line,
   and offers the model and effort for it:**
@@ -26,20 +24,24 @@
   The operator switches or not, and the session goes on with whatever is set.
   The proposal records how hard the change is, and that picks its branch.
 - **The operator reviews the plan before any code is written**
-  ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md)):
+  ([Review and correct the plan](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/start/quickstart.md#step-3-review-and-correct-the-plan)):
   on `develop` it waits uncommitted,
   on `feature/<id>` it becomes the first commit.
-- **A change of full rigor, as `rules.proposal` defines it,
-  passes two checks before that review:**
-  `wc -w` within the budgets the `rules` give, a tenth over at most,
-  and `openspec validate <id> --strict`.
+- **Every plan passes `openspec validate <id> --strict` before that review;**
+  one of full rigor, as `rules.proposal` defines it,
+  also keeps `wc -w` within the budgets the `rules` give, a tenth over at most.
   One that builds on changes in flight
   also passes a trial in a copy of the repository:
   `openspec archive -y` for each of them in order, this one last,
   then `openspec validate --specs --strict`
   flags no spec it did not flag before.
+  The CLI's merge is in maintenance mode
+  ([`openspec archive`](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/reference/cli.md#openspec-archive))
+  and may refuse a delta the archive skill reconciles:
+  such a refusal is read and settled with the operator,
+  never taken as the trial's verdict.
 - **The plan is live**
-  ([Editing & Iterating](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/editing-changes.md)):
+  ([`openspec-update-change`](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/reference/skills.md#openspec-update-change)):
   an artifact the work shows wrong is edited in place,
   after `openspec instructions <artifact> --change <id>`,
   and lands with that work;
