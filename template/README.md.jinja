@@ -19,14 +19,16 @@ a fresh clone needs it once, on macOS:
 mise trust
 mise install
 mise run setup
-mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
+mise exec -- skills install --agent claude-code --frozen-lockfile
 ```
 
 `mise run setup` sets up git-flow from `.gitflow`, installs the hooks,
 deploys the pinned SDK and builds the app once.
-The last line installs the agent skills into `.claude/skills/`,
-which are not committed;
-re-run it to update them.
+The last line restores the agent skills into `.agents/skills/`
+at the commits `skills-lock.json` pins
+and links them into `.claude/skills/`, for Claude Code alone;
+neither copy is committed.
+`mise exec -- skills update` moves them and the lock to the latest.
 
 With the Flipper on USB and unlocked,
 `mise run launch` builds the app, uploads it and starts it.

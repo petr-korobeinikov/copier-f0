@@ -32,9 +32,9 @@ install_toolchain() {
 }
 
 install_skills() {
-  mise exec -- npx skills add petr-korobeinikov/skills \
+  mise exec -- skills add petr-korobeinikov/skills \
     --skill '*' \
-    --copy \
+    --symlink \
     --agent claude-code \
     -y \
     || echo "setup: skills install failed — see docs/contributing/workflow.md to install them." >&2

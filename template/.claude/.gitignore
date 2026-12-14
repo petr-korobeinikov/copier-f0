@@ -1,6 +1,6 @@
 # https://git-scm.com/docs/gitignore
 
-# `npx skills add` restores its skills from skills-lock.json; OpenSpec's links have no lockfile.
+# `skills install` restores its skills from skills-lock.json; OpenSpec's links have no lockfile.
 /skills/*
 !/skills/openspec
 !/skills/openspec-*

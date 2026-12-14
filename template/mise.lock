@@ -370,6 +370,15 @@ aube = { path = ".mise/locks/npm-fission-ai-openspec/2.3.0", digest = "sha256:02
 backend = "npm:@fission-ai/openspec"
 specifiers = ["2.3.0"]
 
+[[tools."npm:skills"]]
+version = "1.11.0"
+aube = { path = ".mise/locks/npm-skills/1.11.0", digest = "sha256:35a252769ffbb33532ecd4c6b15bdc108b73f8b17040b8cef5b11755ae9ad211" }
+backend = "npm:skills"
+specifiers = ["1.11.0"]
+
+[tools."npm:skills".provenance]
+repository = "github.com/vercel-labs/skills"
+
 [[tools."pypi:ufbt"]]
 version = "0.2.6"
 backend = "pypi:ufbt"

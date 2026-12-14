@@ -34,12 +34,14 @@ git flow feature finish <id> --squash-message "<the subject its proposal names>"
 
 Browse specs and changes with `mise exec -- openspec view`.
 
-To install the agent skills into `.claude/skills/` in a fresh clone,
-or to update them:
+To restore the agent skills in a fresh clone,
+at the commits `skills-lock.json` pins:
 
 ```shell
-mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
+mise exec -- skills install --agent claude-code --frozen-lockfile
 ```
+
+`mise exec -- skills update` moves them and the lock to the latest.
 
 ## Commits
 

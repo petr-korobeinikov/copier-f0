@@ -1,0 +1,7 @@
+# https://git-scm.com/docs/gitignore
+
+# `skills install` keeps its skills here and links them into .claude/skills/; OpenSpec's are committed.
+/skills/*
+!/skills/.openspec-target
+!/skills/openspec
+!/skills/openspec-*

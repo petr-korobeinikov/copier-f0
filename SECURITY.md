@@ -36,7 +36,7 @@ The script runs, in order:
 | Step | What it does |
 |---|---|
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
-| `npx skills add petr-korobeinikov/skills` | installs the `skills` CLI at its latest npm version and the skills at the head of `petr-korobeinikov/skills`; **neither is pinned** |
+| `skills add petr-korobeinikov/skills` | installs the skills at the head of `petr-korobeinikov/skills`, **not pinned**, and records their commits in `skills-lock.json`; the `skills` CLI is pinned in `mise.toml` |
 | `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init` | creates the repository |
 | `mise run setup` | sets up git-flow from `.gitflow`, writes the `pre-commit` and `commit-msg` hooks, and deploys the Flipper SDK under `sandbox-exec` |

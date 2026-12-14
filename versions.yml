@@ -28,6 +28,11 @@ prek_version:
   default: "0.5.12"
   when: false
 
+skills_version:
+  type: str
+  default: "1.11.0"
+  when: false
+
 openspec_version:
   type: str
   default: "2.3.0"
