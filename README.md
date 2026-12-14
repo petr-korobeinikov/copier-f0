@@ -98,7 +98,8 @@ GIT_CONFIG_COUNT=1 \
 ```
 
 Copier asks only new questions,
-and after the merge it rewrites the OpenSpec skills in the project.
+and after the merge it rewrites the OpenSpec skills in the project
+and reinstalls the toolchain, git-flow's config and the hooks.
 
 When a file the project changed conflicts with the template,
 Copier leaves `<<<<<<<` markers in it and the update stops before rewriting the skills.
@@ -128,7 +129,7 @@ git commit -m "chore: update from copier-f0"
 
 - Copier takes the new template from GitHub;
   the clone only gives it Copier's pinned version.
-- Copier refuses to rewrite the OpenSpec skills without `--trust`;
+- Copier refuses to rewrite the OpenSpec skills and the hooks without `--trust`;
   `copier/setup.sh` runs only on `copier copy`.
 - Copier fails on a path with `..`, so the path is made absolute.
 - Where git's `status.showUntrackedFiles` is `all`,

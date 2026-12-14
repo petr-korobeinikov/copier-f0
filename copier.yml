@@ -20,6 +20,7 @@ _tasks:
 # a task with `when: update` would also run in Copier's two scratch renders.
 _migrations:
   - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
+  - command: [sh, "{{ _copier_conf.src_path }}/copier/resync.sh"]
 
 # fbt packs the name into 32 ASCII bytes, the last kept for the NUL
 # (scripts/fbt/elfmanifest.py:42), and it sits in a Python and a C string literal.

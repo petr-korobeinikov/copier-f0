@@ -24,9 +24,12 @@ so fixes are best-effort.
 
 ## What Generating Runs
 
-The template uses a task and a migration, features Copier calls unsafe,
+The template uses a task and migrations, features Copier calls unsafe,
 so `copier copy` and `copier update` need `--trust`.
-The migration runs `copier/regenerate-openspec-skills.sh` once, in the project, after each `copier update`.
+The migrations run once each, in the project, after each `copier update`:
+`copier/regenerate-openspec-skills.sh`,
+then `copier/resync.sh` with `mise install`, `git flow config sync` and `prek install`,
+which rewrites the hooks for the prek the update pinned.
 The task runs `copier/setup.sh` once, in the new project, on `copier copy` only.
 The script runs, in order:
 
