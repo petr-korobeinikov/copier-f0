@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026.12.3 — 2026-12-14
+
+### 🚀 Features
+
+- Follow openspec's current docs and validate every change (`77fe24f`)
+- Add a theme toggle that starts on the system's (`c8690e2`)
+- Plan each change in its turn, on a branch of its own (`e213af3`)
+- Plan a reported bug on a bugfix branch (`a1f2d65`)
+
+### 🐛 Bug Fixes
+
+- Settle the rules that contradict each other (`9b062c3`)
+- Stop an update with unresolved conflicts before the skills (`12ecdf6`)
+- Leave an enclosing repository alone when generating into it (`aca8f71`)
+- Rewrite the hooks after an update (`446aaa4`)
+- Restore the agent skills from their lockfile, for claude code alone (`c024dc7`)
+- Keep the session off the copier answers and the openspec config (`2a0a6be`)
+- Ask a format's link only of configs and tasks (`121155e`)
+- Let a project rule override a template rule (`943da33`)
+- Turn off the skills cli's telemetry too (`40544f5`)
+- Write every openspec artifact in american english (`5232c16`)
+- Relink skills an older project copied (`9c60de2`)
+
+### 🚜 Refactor
+
+- Keep the openspec rules short, as its docs ask (`7b56ab8`)
+
+### 📚 Documentation
+
+- Follow clean and hexagonal architecture (`c69219d`)
+- Bring the readme in line with the template (`61db5c1`)
+
+### 🏗️ Build & CI
+
+- Move to mise 2026.12.8 and lockfile v5 (`f646ea9`)
+
+### 🎨 Styling
+
+- Follow the opening docs link with a blank line (`dafa2b8`)
+
 ## 2026.12.2 — 2026-12-12
 
 ### 🚀 Features
