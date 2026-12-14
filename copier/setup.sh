@@ -17,6 +17,11 @@ EOF
   exit 0
 }
 
+skip() {
+  echo "setup: $1 — git-flow, the hooks and the Flipper SDK skipped." >&2
+  exit 0
+}
+
 require_mise() {
   command -v mise >/dev/null 2>&1 || warn "mise not found on PATH"
 }
@@ -40,7 +45,11 @@ regenerate_openspec_skills() {
 }
 
 init_git() {
-  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init -q || warn "git init failed"
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    [ -z "$(git rev-parse --show-prefix)" ] || skip "the project sits inside another repository"
+  else
+    git init -q || warn "git init failed"
+  fi
 }
 
 # git-flow, the prek hooks and the pinned Flipper SDK, as in every fresh clone.

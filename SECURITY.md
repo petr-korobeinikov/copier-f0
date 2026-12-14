@@ -43,6 +43,8 @@ the script stops and prints the commands that finish the setup by hand;
 generation still succeeds.
 A failed skills install only warns,
 and the script goes on.
+In a subdirectory of another repository
+the script stops before `git init` and touches neither that repository nor its hooks.
 
 ## Dependency Security Posture
 
