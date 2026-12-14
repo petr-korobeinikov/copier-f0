@@ -1,9 +1,14 @@
 # Planning
 
-- **A change is planned before its code is written,
-  on the branch its code will take:**
-  `feature/<id>`,
-  started with `git flow feature start <id>` before the proposal.
+- **A change that is not simple, or that adds, changes or removes a requirement,
+  is planned before its code is written,
+  on the branch its code will take, started before the proposal:**
+  `bugfix/<id>` for a fix of a reported bug,
+  started with `git flow bugfix start <id>`,
+  and `feature/<id>` for any other,
+  started with `git flow feature start <id>`.
+  A simple change that touches no requirement, a bug's fix included,
+  is not planned and is made on `develop`.
   Planning starts from a clean tree,
   and each artifact follows `openspec instructions <artifact> --change <id>`;
   a problem with no plan yet starts with the `openspec-explore` skill.

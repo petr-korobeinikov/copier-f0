@@ -16,11 +16,12 @@
   ([Apply](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/start/quickstart.md#step-4-apply)):
   its reviewed plan is the branch's first commit,
   and the apply skill resumes at the first unchecked task.
-- **On `feature/<id>`, commits follow the work,**
+- **On `feature/<id>` or `bugfix/<id>`, commits follow the work,**
   each green and in the order a reviewer reads them, none squashed on the way.
-  `git flow feature finish <id> --squash-message "<the proposal's subject>"`
+  `git flow feature finish <id> --squash-message "<the proposal's subject>"`,
+  or `git flow bugfix finish` with the same arguments,
   lands the branch:
-  `.gitflow` squashes features,
+  `.gitflow` squashes both,
   and only the flag gives the subject.
 - **After the last task comes the `openspec-verify-change` skill,
   then `openspec-archive-change`**
@@ -38,8 +39,9 @@
   a change wider than its specs is split,
   the part beyond them becoming a change of its own.
   Work on `develop` that will not finish in its session
-  first moves to `feature/<id>`,
-  as `git flow feature start <id>` takes the uncommitted work along.
+  first moves to `bugfix/<id>` if it fixes a reported bug and to `feature/<id>` otherwise,
+  as `git flow bugfix start <id>` or `git flow feature start <id>`
+  takes the uncommitted work along.
 - **A `feature/` or `bugfix/` branch may be rebased onto `develop`
   and force-pushed;
   no other branch ever is.**
