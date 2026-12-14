@@ -34,12 +34,12 @@ and driven through Claude Code.
 | CLion | the compilation database, run configurations and a debug profile for the device |
 | OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
 | Rules | `.claude/rules/` for how a session works; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain, which `CLAUDE.md` imports |
-| Toolchain | ufbt, Node, the OpenSpec CLI, Zensical, git-flow-next, prek and the rest, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
+| Toolchain | ufbt, Node, uv, the OpenSpec CLI, the skills CLI, Zensical, git-flow-next, prek and the rest, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, shellcheck, OpenSpec validation, the docs site's strict build, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/` and published on GitHub Pages |
 | CI and release | GitHub Actions, run locally through act; `mise run release` cuts a `MAJOR.MINOR` release, and its tag prepares the Flipper Apps Catalog submission |
-| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), installed into `.claude/skills/` and not committed |
+| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 
 ## Requirements
 
