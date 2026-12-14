@@ -4,6 +4,12 @@
 # Writes every OpenSpec workflow skill into the project, whatever the machine's global OpenSpec profile.
 set -eu
 
+refuse_unmerged() {
+  [ -z "$(git diff --name-only --diff-filter=U 2>/dev/null)" ] && return
+  echo "update: resolve the conflicts, commit and run \`copier update\` again." >&2
+  exit 1
+}
+
 isolate_config() {
   config_home=$(mktemp -d)
   trap 'rm -rf "$config_home"' EXIT
@@ -41,6 +47,7 @@ init_openspec() {
     --no-animation
 }
 
+refuse_unmerged
 isolate_config
 write_profile
 init_openspec

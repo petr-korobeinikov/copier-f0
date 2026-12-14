@@ -99,8 +99,12 @@ GIT_CONFIG_COUNT=1 \
 
 Copier asks only new questions,
 and after the merge it rewrites the OpenSpec skills in the project.
-If it reports a conflict, find the `<<<<<<<` markers in the files and fix them by hand:
-the hooks won't commit them.
+
+When a file the project changed conflicts with the template,
+Copier leaves `<<<<<<<` markers in it and the update stops before rewriting the skills.
+Resolve the conflicts by hand, as the hooks won't commit the markers,
+commit, and run the same `copier update` again:
+it rewrites the skills this time.
 
 The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
 an update rewrites them, so a project keeps its own rules in `.claude/rules/project-*.md`.
