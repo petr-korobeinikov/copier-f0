@@ -22,7 +22,7 @@ node = "{{ node_version }}"
 "pypi:zensical" = { version = "{{ zensical_version }}", python = "{{ zensical_python_version }}" }
 
 [env]
-OPENSPEC_TELEMETRY = "0"
+DO_NOT_TRACK = "1"               # OpenSpec and skills send no telemetry
 # Also skips git-cliff's update check on crates.io, which its docs leave out.
 GIT_CLIFF_OFFLINE = "true"
 PYTHONPATH = false               # would shadow a tool's own packages
