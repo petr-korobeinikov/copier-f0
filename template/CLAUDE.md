@@ -11,6 +11,7 @@ and the domain is in `docs/domain.md`, imported below.
 `CLAUDE.md`, the template's rules and `openspec/config.yaml`
 belong to the template: `copier update` rewrites them,
 so the session never edits them.
-The project's own rules go in `.claude/rules/project-*.md`.
+The project's own rules go in `.claude/rules/project-*.md`;
+where one of them and a template rule disagree, the project's rule holds.
 
 @docs/domain.md
