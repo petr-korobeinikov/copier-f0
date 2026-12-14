@@ -2,7 +2,8 @@
 
 `permissions.deny` in `.claude/settings.json`
 keeps the session from editing what is generated:
-`CLAUDE.md` and the template's rules, which `copier update` rewrites,
+`CLAUDE.md`, the template's rules and `openspec/config.yaml`, which `copier update` rewrites,
+`.copier-answers.yml`, which Copier alone writes,
 and the OpenSpec skills;
 `copier update` regenerates the skills,
 writing every workflow whatever the global OpenSpec profile;

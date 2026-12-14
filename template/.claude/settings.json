@@ -6,6 +6,8 @@
   "permissions": {
     "deny": [
       "Edit(/CLAUDE.md)",
+      "Edit(/.copier-answers.yml)",
+      "Edit(/openspec/config.yaml)",
       "Edit(/.claude/rules/collaborating.md)",
       "Edit(/.claude/rules/committing.md)",
       "Edit(/.claude/rules/documenting.md)",
