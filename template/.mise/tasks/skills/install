@@ -1,0 +1,27 @@
+#!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
+
+#MISE description="Install the agent skills that skills-lock.json pins and drop those it has stopped naming"
+set -eu
+
+skills install --frozen-lockfile --agent claude-code
+
+locked=$(node -p 'Object.keys(require("./skills-lock.json").skills).join("\n")')
+
+# A skill the lock has never named is somebody's own, as is one kept in git.
+was_locked() {
+  [ -n "$(git log --all --full-history --format=%h -S"    \"$1\": {" -- skills-lock.json)" ]
+}
+
+for skill in .agents/skills/*/; do
+  name=$(basename "$skill")
+  if ! printf '%s\n' "$locked" | grep -qxF -- "$name" \
+    && [ -z "$(git ls-files -- "$skill")" ] \
+    && was_locked "$name"; then
+    rm -rf "$skill"
+    link=.claude/skills/$name
+    if [ -L "$link" ] && [ ! -e "$link" ]; then
+      rm "$link"
+    fi
+  fi
+done

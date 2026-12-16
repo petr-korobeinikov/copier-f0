@@ -34,6 +34,8 @@ Project tasks are files in `.mise/tasks/`:
   and deploys the pinned SDK and builds once,
   under a sandbox that denies writes outside the project and temp.
   It runs on macOS only.
+- `skills:install` installs the agent skills `skills-lock.json` pins
+  and drops those it has stopped naming; see [Workflow](../contributing/workflow.md).
 - `workflow:check` runs the jobs of `.github/workflows/ci.yml` through `act`,
   contained, against colima's Docker socket unless `DOCKER_HOST` says otherwise.
 - `docs:build` builds the site from `docs/` into `.site/`,

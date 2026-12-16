@@ -19,7 +19,7 @@ a fresh clone needs it once, on macOS:
 mise trust
 mise install
 mise run setup
-mise exec -- skills install --agent claude-code --frozen-lockfile
+mise run skills:install
 ```
 
 `mise run setup` sets up git-flow from `.gitflow`, installs the hooks,
@@ -28,7 +28,15 @@ The last line restores the agent skills into `.agents/skills/`
 at the commits `skills-lock.json` pins
 and links them into `.claude/skills/`, for Claude Code alone;
 neither copy is committed.
-`mise exec -- skills update` moves them and the lock to the latest.
+It also removes a skill the lock has stopped naming
+and leaves alone one the lock has never named.
+
+`copier update` brings the template's skills and their new commits.
+A skill of the project's own joins the same lock:
+
+```shell
+mise exec -- skills add <owner>/<repo> --skill <name> --symlink --agent claude-code
+```
 
 With the Flipper on USB and unlocked,
 `mise run launch` builds the app, uploads it and starts it.

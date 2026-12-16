@@ -39,7 +39,7 @@ and driven through Claude Code.
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, shellcheck, OpenSpec validation, the docs site's strict build, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/` and published on GitHub Pages |
 | CI and release | GitHub Actions, run locally through act; `mise run release` cuts a `MAJOR.MINOR` release, and its tag prepares the Flipper Apps Catalog submission |
-| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Agent skills | `dependency-audit`, `git-flow-next`, `mise`, `sembr` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 
 ## Requirements
 
@@ -98,8 +98,9 @@ GIT_CONFIG_COUNT=1 \
 ```
 
 Copier asks only new questions,
-and after the merge it rewrites the OpenSpec skills in the project
-and reinstalls the toolchain, git-flow's config and the hooks.
+and after the merge it rewrites the OpenSpec skills in the project,
+reinstalls the toolchain, git-flow's config and the hooks
+and brings the agent skills in line with `skills-lock.json`.
 
 When a file the project changed conflicts with the template,
 Copier leaves `<<<<<<<` markers in it and the update stops before rewriting the skills.
@@ -111,6 +112,10 @@ The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/confi
 an update rewrites them, so a project keeps its own rules in `.claude/rules/project/`.
 A project that edited `CLAUDE.md` before the rules moved out of it
 gets one conflict there and moves its lines into that folder.
+
+The update that crosses `v2026.12.4` leaves of petr-korobeinikov/skills
+only the skills the template's `skills-lock.json` names;
+those from other sources stay.
 
 Check the project and commit:
 

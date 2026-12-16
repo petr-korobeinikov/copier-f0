@@ -29,14 +29,16 @@ so `copier copy` and `copier update` need `--trust`.
 The migrations run once each, in the project, after each `copier update`:
 `copier/regenerate-openspec-skills.sh`,
 then `copier/resync.sh` with `mise install`, `git flow config sync` and `prek install`,
-which rewrites the hooks for the prek the update pinned.
+which rewrites the hooks for the prek the update pinned,
+then `mise run skills:install`,
+which deletes the skills `skills-lock.json` has stopped naming.
 The task runs `copier/setup.sh` once, in the new project, on `copier copy` only.
 The script runs, in order:
 
 | Step | What it does |
 |---|---|
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
-| `skills add petr-korobeinikov/skills` | installs the skills at the head of `petr-korobeinikov/skills`, **not pinned**, and records their commits in `skills-lock.json`; the `skills` CLI is pinned in `mise.toml` |
+| `mise run skills:install` | installs the skills of `petr-korobeinikov/skills` that `skills-lock.json` pins by commit and content hash; the `skills` CLI is pinned in `mise.toml` |
 | `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init` | creates the repository |
 | `mise run setup` | sets up git-flow from `.gitflow`, writes the `pre-commit` and `commit-msg` hooks, and deploys the Flipper SDK under `sandbox-exec` |

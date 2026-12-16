@@ -31,10 +31,18 @@ To restore the agent skills in a fresh clone,
 at the commits `skills-lock.json` pins:
 
 ```shell
-mise exec -- skills install --agent claude-code --frozen-lockfile
+mise run skills:install
 ```
 
-`mise exec -- skills update` moves them and the lock to the latest.
+It also removes a skill the lock has stopped naming
+and leaves alone one the lock has never named.
+
+`copier update` brings the template's skills and their new commits.
+A skill of the project's own joins the same lock:
+
+```shell
+mise exec -- skills add <owner>/<repo> --skill <name> --symlink --agent claude-code
+```
 
 ## Commits
 

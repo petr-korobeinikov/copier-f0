@@ -10,6 +10,7 @@ warn() {
 setup: finish it with:
   mise trust
   mise install
+  mise run skills:install
   git init
   mise run setup
 setup: after the first commit, `copier update` writes the OpenSpec skills.
@@ -32,12 +33,8 @@ install_toolchain() {
 }
 
 install_skills() {
-  mise exec -- skills add petr-korobeinikov/skills \
-    --skill '*' \
-    --symlink \
-    --agent claude-code \
-    -y \
-    || echo "setup: skills install failed — see docs/contributing/workflow.md to install them." >&2
+  mise run skills:install \
+    || echo "setup: skills install failed — run \`mise run skills:install\` to retry." >&2
 }
 
 regenerate_openspec_skills() {
