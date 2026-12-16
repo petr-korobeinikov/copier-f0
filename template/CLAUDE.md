@@ -2,7 +2,7 @@
 
 Spec-driven development on **OpenSpec**, Claude-only:
 a change is planned as an OpenSpec change before its code is written,
-unless it is simple and adds, changes or removes no requirement.
+unless `.claude/rules/planning.md` exempts it.
 
 The process is OpenSpec's own,
 and the rules the project adds to it are in `.claude/rules/`,

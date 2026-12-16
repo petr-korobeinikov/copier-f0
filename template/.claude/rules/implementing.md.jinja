@@ -7,11 +7,6 @@
   Its subject is the one the proposal names,
   rewritten with any edit that changes what the change does;
   a change with no plan gets its subject at the commit.
-- **A simple change that adds, changes or removes no requirement
-  needs no plan and is made on `develop`;**
-  a planned change is implemented on the branch it was planned on.
-  A value of the look is no requirement:
-  an icon's new picture or a shift of two pixels takes no spec.
 - **On `feature/<id>` or `bugfix/<id>`, commits follow the work,**
   each green and in the order a reviewer reads them, none squashed on the way.
   `git flow feature finish <id> --squash-message "<the proposal's subject>"`,
@@ -28,9 +23,8 @@
   the operator runs `copier update`.
 - **A change wider than its specs is split,**
   the part beyond them becoming a change of its own.
-- **Work on `develop` that will not finish in its session first moves to a branch:**
-  `bugfix/<id>` if it fixes a reported bug and `feature/<id>` otherwise,
-  as `git flow bugfix start <id>` or `git flow feature start <id>`
+- **Work on `develop` that will not finish in its session first moves to its branch:**
+  `git flow bugfix start <id>` or `git flow feature start <id>`
   takes the uncommitted work along.
 - **A `feature/` or `bugfix/` branch may be rebased onto `develop`
   and force-pushed;
