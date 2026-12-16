@@ -15,12 +15,17 @@ require_next_name() {
 
   latest=$(git tag --list 'v[0-9]*' --sort=-v:refname | head -n 1)
   if [ -z "$latest" ]; then
-    next=0.1
-  else
-    latest=${latest#v}
-    next="${latest%%.*}.$((${latest#*.} + 1))"
+    [ "$name" = 0.1 ] || refuse "the next release is 0.1, not $name"
+    return
   fi
-  [ "$name" = "$next" ] || refuse "the next release is $next, not $name"
+
+  latest=${latest#v}
+  next_minor="${latest%%.*}.$((${latest#*.} + 1))"
+  next_major="$((${latest%%.*} + 1)).0"
+  case $name in
+    "$next_minor" | "$next_major") ;;
+    *) refuse "the next release is $next_minor or $next_major, not $name" ;;
+  esac
 }
 
 # An untracked source would be built into the release, since application.fam globs *.c*.

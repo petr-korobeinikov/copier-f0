@@ -14,7 +14,7 @@ What they do not check:
 A commit message is its subject alone: no body, no trailers.
 
 A release is named by a counter, `MAJOR.MINOR`:
-the first is `0.1`, and each one after it raises `MINOR` by one.
+the first is `0.1`, and each one after it raises `MINOR` by one, or `MAJOR` by one with `MINOR` back at `0`.
 A `.fap` stores only these two numbers,
 and the Flipper Apps Catalog takes an update only under a higher version,
 so a third part would go unseen.

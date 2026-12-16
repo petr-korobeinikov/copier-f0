@@ -20,7 +20,7 @@ returns to `develop`,
 and pushes `main`, `develop` and `v0.2` to `origin` in one atomic push.
 The push of `main` publishes the site, through `.github/workflows/docs.yml`.
 
-It refuses a name other than the latest tag's `MINOR` plus one, or `0.1` before the first,
+It refuses a name other than the latest tag's `MINOR` plus one or `MAJOR` plus one with `MINOR` at `0`, or `0.1` before the first,
 a branch other than `develop`, a worktree that is not clean,
 and an `asset/screenshot/` with no `.png`,
 as the Flipper Apps Catalog takes no app without a screenshot taken in qFlipper.
