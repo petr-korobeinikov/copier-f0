@@ -12,6 +12,7 @@ the projects it generates have both.
 | `template/CLAUDE.md`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
 | `template/docs/domain.md`, `template/docs/index.md.jinja`, `template/asset/icon/` | written once; the project keeps its own from then on |
 | `copier/setup.sh` | sets the generated project up after `copier copy` |
+| `copier/move-project-rules.sh` | on the update that crosses `v2026.12.4`, moves the project's own rules into `.claude/rules/project/` |
 | `copier/regenerate-openspec-skills.sh` | writes every OpenSpec workflow skill, from `copier/setup.sh` and after `copier update` |
 | `copier/resync.sh` | after `copier update`, reinstalls the toolchain, syncs git-flow's config and rewrites the hooks |
 | `.github/` | CI, the release workflow and the action that generates a project for them |
@@ -20,8 +21,7 @@ the projects it generates have both.
 A rule in `template/.claude/rules/` is named by the gerund of what it holds,
 its heading matching the file (`planning.md`, `# Planning`);
 another form only where no gerund fits.
-A rename moves its entry in `template/.claude/settings.json`'s `deny`
-and every reference to it.
+A rename moves every reference to it.
 
 Set up the clone once:
 

@@ -19,6 +19,9 @@ _tasks:
 # A migration with no version runs on every update, once, in the project, after the merge;
 # a task with `when: update` would also run in Copier's two scratch renders.
 _migrations:
+  # First, since a conflict stops the one below and a rerun no longer crosses the version.
+  - version: v2026.12.4
+    command: [sh, "{{ _copier_conf.src_path }}/copier/move-project-rules.sh"]
   - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
   - command: [sh, "{{ _copier_conf.src_path }}/copier/resync.sh"]
   # Relinks skills that `skills add --copy` installed.
