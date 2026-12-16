@@ -4,7 +4,9 @@ Spec-driven development on **OpenSpec**, Claude-only:
 a change is planned as an OpenSpec change before its code is written,
 unless it is simple and adds, changes or removes no requirement.
 
-The process is in `.claude/rules/`, which loads in every session;
+The process is OpenSpec's own,
+and the rules the project adds to it are in `.claude/rules/`,
+which loads in every session;
 the rules for OpenSpec's artifacts are in `openspec/config.yaml`,
 which OpenSpec hands over through `openspec instructions`,
 and the domain is in `docs/domain.md`, imported below.

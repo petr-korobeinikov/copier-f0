@@ -12,10 +12,6 @@
   a planned change is implemented on the branch it was planned on.
   A value of the look is no requirement:
   an icon's new picture or a shift of two pixels takes no spec.
-- **A planned change is applied in a fresh session**
-  ([Apply](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs-lab/start/quickstart.md#step-4-apply)):
-  its reviewed plan is the branch's first commit,
-  and the apply skill resumes at the first unchecked task.
 - **On `feature/<id>` or `bugfix/<id>`, commits follow the work,**
   each green and in the order a reviewer reads them, none squashed on the way.
   `git flow feature finish <id> --squash-message "<the proposal's subject>"`,
@@ -30,16 +26,10 @@
   in the branch's last commit before the finish.
   Where `.claude/skills/` lacks `openspec-verify-change`,
   the operator runs `copier update`.
-- **A stop** — a decision the plan did not make,
-  or a change wider than its specs —
-  is raised with the operator,
-  and the work waits for the answer.
-  A decision goes into the artifact it belongs to,
-  and the work goes on in the same session;
-  a change wider than its specs is split,
+- **A change wider than its specs is split,**
   the part beyond them becoming a change of its own.
-  Work on `develop` that will not finish in its session
-  first moves to `bugfix/<id>` if it fixes a reported bug and to `feature/<id>` otherwise,
+- **Work on `develop` that will not finish in its session first moves to a branch:**
+  `bugfix/<id>` if it fixes a reported bug and `feature/<id>` otherwise,
   as `git flow bugfix start <id>` or `git flow feature start <id>`
   takes the uncommitted work along.
 - **A `feature/` or `bugfix/` branch may be rebased onto `develop`
