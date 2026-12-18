@@ -16,7 +16,7 @@ the projects it generates have both.
 | `copier/set-skills-aside.mjs`, `copier/bring-skills-back.sh` | on the update that crosses `v2026.12.4`, remove the skills the template no longer names and keep the project's own in the lock |
 | `copier/move-project-rules.sh` | on the update that crosses `v2026.12.4`, moves the project's own rules into `.claude/rules/project/` |
 | `copier/regenerate-openspec-skills.sh` | writes every OpenSpec workflow skill, from `copier/setup.sh` and after `copier update` |
-| `copier/resync.sh` | after `copier update`, reinstalls the toolchain, syncs git-flow's config and rewrites the hooks |
+| `copier/reinstall-tooling.sh` | after `copier update`, reinstalls the toolchain, syncs git-flow's config and rewrites the hooks |
 | `.github/` | CI, the release workflow and the action that generates a project for them |
 | `.mise/tasks/` | `workflow:check` and `release` |
 

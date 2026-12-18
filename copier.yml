@@ -29,7 +29,7 @@ _migrations:
   - version: v2026.12.4
     command: [sh, "{{ _copier_conf.src_path }}/copier/move-project-rules.sh"]
   - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
-  - command: [sh, "{{ _copier_conf.src_path }}/copier/resync.sh"]
+  - command: [sh, "{{ _copier_conf.src_path }}/copier/reinstall-tooling.sh"]
   - command: [mise, run, "skills:install"]
 
 # fbt packs the name into 32 ASCII bytes, the last kept for the NUL

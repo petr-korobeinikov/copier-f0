@@ -28,7 +28,7 @@ The template uses a task and migrations, features Copier calls unsafe,
 so `copier copy` and `copier update` need `--trust`.
 The migrations run once each, in the project, after each `copier update`:
 `copier/regenerate-openspec-skills.sh`,
-then `copier/resync.sh` with `mise install`, `git flow config sync` and `prek install`,
+then `copier/reinstall-tooling.sh` with `mise install`, `git flow config sync` and `prek install`,
 which rewrites the hooks for the prek the update pinned,
 then `mise run skills:install`,
 which merges the template's skills into `skills-lock.json`
