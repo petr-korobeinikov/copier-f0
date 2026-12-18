@@ -28,6 +28,10 @@
   | Complex or very complex | `opus` | `max` |
   | Needs very deep study and understanding | `fable` | `max` |
 
+  How hard a change is counts the decisions it still has to make
+  and the unknowns it still has to settle,
+  never the files or lines it touches:
+  a wide mechanical edit, settled and checked by a script, is relatively simple.
   The operator switches or not, and the session goes on with whatever is set.
 - **Every plan passes `openspec validate <id> --strict` before the operator reviews it**
   and keeps `wc -w` within the budgets the `rules` give, a tenth over at most;
