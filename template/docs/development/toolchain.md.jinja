@@ -63,12 +63,15 @@ edit `FLIPPER_SDK_VERSION` in `mise.toml` and run `mise run setup`.
 and fails if another one stays deployed.
 
 To bump a tool,
-remove `[tool_config]` from `mise.toml`,
-since `locked = true` refuses a graph that does not exist yet.
-Change the pin, then restore the section once the new graph is locked:
+change its pin in `mise.toml` and lock it, `[tool_config]` left in place:
+`mise install` refuses the new pin until `mise lock` records it.
+`mise lock` resolves a `pypi:` tool's graph on that tool's Python,
+which uv never downloads here,
+so a new Python for ufbt or Zensical is installed first;
+without it `mise lock` only warns, and the install after it fails:
 
 ```shell
-mise install aqua:astral-sh/uv python@<version>
+mise install python@<version>
 mise lock
 mise install
 ```
