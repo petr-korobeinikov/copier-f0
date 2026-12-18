@@ -1,8 +1,22 @@
 #!/bin/sh
 # https://mise.jdx.dev/tasks/file-tasks.html
 
-#MISE description="Install the agent skills that skills-lock.json pins and drop those it has stopped naming"
+#MISE description="Merge the template's skills into skills-lock.json, install what it pins and drop what it has stopped naming"
 set -eu
+
+template=.agents/template-skills-lock.json
+
+# The template's skills come at its commits; one it has dropped since HEAD leaves; the project's own stay.
+previous=$(git show "HEAD:./$template" 2>/dev/null || echo '{"skills": {}}') template=$template node - <<'EOF'
+const fs = require("node:fs");
+const read = (path) => JSON.parse(fs.readFileSync(path, "utf8"));
+const template = read(process.env.template);
+const previous = JSON.parse(process.env.previous).skills;
+const project = fs.existsSync("skills-lock.json") ? read("skills-lock.json") : template;
+const own = Object.entries(project.skills).filter(([name]) => !(name in previous) && !(name in template.skills));
+const skills = [...own, ...Object.entries(template.skills)].sort(([a], [b]) => (a < b ? -1 : 1));
+fs.writeFileSync("skills-lock.json", `${JSON.stringify({ ...project, skills: Object.fromEntries(skills) }, null, 2)}\n`);
+EOF
 
 skills install --frozen-lockfile --agent claude-code
 

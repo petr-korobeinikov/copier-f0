@@ -37,8 +37,12 @@ mise run skills:install
 It also removes a skill the lock has stopped naming
 and leaves alone one the lock has never named.
 
-`copier update` brings the template's skills and their new commits.
-A skill of the project's own joins the same lock:
+The template's skills are pinned in `.agents/template-skills-lock.json`,
+which `copier update` rewrites;
+`mise run skills:install` writes them into `skills-lock.json` at the template's commits
+and drops one the template has dropped,
+so a template skill the project updates itself goes back to the template's commit.
+A skill of the project's own joins `skills-lock.json` and keeps its commit:
 
 ```shell
 mise exec -- skills add <owner>/<repo> --skill <name> --symlink --agent claude-code

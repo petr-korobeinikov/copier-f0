@@ -13,6 +13,7 @@ _skip_if_exists:
   - "asset/icon/{{ app_id }}.png"
   - docs/domain.md
   - docs/index.md
+  - skills-lock.json
 _tasks:
   - command: [sh, "{{ _copier_conf.src_path }}/copier/setup.sh"]
     when: "{{ _copier_operation == 'copy' }}"

@@ -9,6 +9,7 @@
       "Edit(/.copier-answers.yml)",
       "Edit(/openspec/config.yaml)",
       "Edit(/.claude/rules/*.md)",
+      "Edit(/.agents/template-skills-lock.json)",
       "Edit(/.agents/skills/openspec/**)",
       "Edit(/.agents/skills/openspec-*/**)",
       "Edit(/.agents/skills/.openspec-target)",

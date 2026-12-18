@@ -20,7 +20,7 @@ function removeFromDisk([name]) {
 }
 
 function writeWaitingLock(own) {
-  const lock = readLock(new URL("../template/skills-lock.json", import.meta.url));
+  const lock = readLock(new URL("../template/.agents/template-skills-lock.json", import.meta.url));
   const skills = [...own, ...Object.entries(lock.skills)].sort(([a], [b]) => (a < b ? -1 : 1));
   const path = git("rev-parse", "--git-path", "copier-skills-lock.json");
   writeFileSync(path, `${JSON.stringify({ ...lock, skills: Object.fromEntries(skills) }, null, 2)}\n`);
