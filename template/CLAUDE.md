@@ -15,5 +15,7 @@ belong to the template: `copier update` rewrites them,
 so the session never edits them.
 The project's own rules go in `.claude/rules/project/`;
 where one of them and a template rule disagree, the project's rule holds.
+Any of these rules wins over the session's memory:
+a memory that contradicts one is corrected or deleted once noticed.
 
 @docs/domain.md
