@@ -32,9 +32,9 @@ install_toolchain() {
   mise install || warn "mise install failed"
 }
 
-install_skills() {
+install_agent_skills() {
   mise run skills:install \
-    || echo "setup: skills install failed — run \`mise run skills:install\` to retry." >&2
+    || echo "setup: agent skills install failed — run \`mise run skills:install\` to retry." >&2
 }
 
 regenerate_openspec_skills() {
@@ -56,7 +56,7 @@ run_setup() {
 
 require_mise
 install_toolchain
-install_skills
+install_agent_skills
 regenerate_openspec_skills
 init_git
 run_setup
