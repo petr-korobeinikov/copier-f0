@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026.12.4 — 2026-12-18
+
+### 🚀 Features
+
+- *(release)* Accept a major release name (`b202205`)
+- Move project rules into a folder (`0b2027f`)
+- Pin the agent skills in a lockfile (`9b6a7ee`)
+- Rate a change by its decisions, not its size (`7a9d892`)
+- Let the rules win over memory (`063a1e6`)
+- Merge the template's skills into the project's lock (`5d9898a`)
+- Follow the skills into their category folders (`dc0c415`)
+
+### 🚜 Refactor
+
+- Drop the rules that retell openspec (`e771c47`)
+- State each workflow rule once (`8bb3ba9`)
+- Name the agent skills install in setup (`555de9f`)
+- Name the update script by what it reinstalls (`8e7a04d`)
+
+### 📚 Documentation
+
+- Bump a tool with the lock kept strict (`a4b7bc7`)
+- Lay out the generated readme by topic (`6137070`)
+
 ## 2026.12.3 — 2026-12-14
 
 ### 🚀 Features
