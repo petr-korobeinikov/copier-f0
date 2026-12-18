@@ -6,14 +6,16 @@ A Flipper Zero app,
 built by [ufbt {{ ufbt_version }}](https://github.com/flipperdevices/flipperzero-ufbt/blob/v{{ ufbt_version }}/README.md)
 against the Flipper SDK {{ flipper_sdk_version }}.
 Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
-driven from Claude Code via the `openspec` and `openspec-*` skills —
-no other AI-tool integration.
-The toolchain is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
+run from Claude Code through the `openspec` and `openspec-*` skills;
+no other AI tool is set up.
+[mise](https://mise.jdx.dev) pins the toolchain in `mise.toml`:
+ufbt, OpenSpec, git-flow-next, prek, skills, Zensical,
+git-cliff, ShellCheck, actionlint and act.
 
 ## Get Started
 
-`copier copy` did this for the generated project;
-a fresh clone needs it once, on macOS:
+A fresh clone needs this once, on macOS;
+`copier copy` has done it for the generated project:
 
 ```shell
 mise trust
@@ -22,44 +24,68 @@ mise run setup
 mise run skills:install
 ```
 
-`mise run setup` sets up git-flow from `.gitflow`, installs the hooks,
-deploys the pinned SDK and builds the app once.
-The last line restores the agent skills into `.agents/skills/`
-at the commits `skills-lock.json` pins
+| Command | Does |
+|---|---|
+| `mise run setup` | sets up git-flow from `.gitflow`, installs the git hooks (see [Hooks](#hooks)), deploys the pinned SDK and builds the app once |
+| `mise run skills:install` | installs the agent skills, see [Skills](#skills) |
+
+With the Flipper on USB and unlocked,
+build the app, upload it and start it:
+
+```shell
+mise run launch
+```
+
+## Skills
+
+`mise run skills:install` keeps the agent skills in `.agents/skills/`
 and links them into `.claude/skills/`, for Claude Code alone;
 neither copy is committed.
-It also removes a skill the lock has stopped naming
-and leaves alone one the lock has never named.
 
-The template's skills are pinned in `.agents/template-skills-lock.json`,
-which `copier update` rewrites;
-`mise run skills:install` writes them into `skills-lock.json` at the template's commits
-and drops one the template has dropped,
-so a template skill the project updates itself goes back to the template's commit.
+| Lock | Holds | Written by |
+|---|---|---|
+| `.agents/template-skills-lock.json` | the template's skills | `copier update` |
+| `skills-lock.json` | every skill the project installs, each at its commit | `mise run skills:install`, `skills add` |
+
+Each run of `mise run skills:install`:
+
+1. writes the template's skills into `skills-lock.json` at the template's commits,
+   so a template skill the project has updated itself goes back;
+2. drops from it a skill the template has dropped;
+3. installs what `skills-lock.json` pins;
+4. removes from `.agents/skills/` a skill the lock has stopped naming
+   and leaves alone one the lock has never named.
+
 A skill of the project's own joins `skills-lock.json` and keeps its commit:
 
 ```shell
 mise exec -- skills add <owner>/<repo> --skill <name> --symlink --agent claude-code
 ```
 
-With the Flipper on USB and unlocked,
-`mise run launch` builds the app, uploads it and starts it.
-
 ## Workflow
 
-The process is set in `.claude/rules/`
-and runs on
-[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs-lab):
+The process is set in `.claude/rules/`:
 how a change is planned, where it is built and how it lands.
+It follows the docs of
+[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs-lab).
 
-Browse specs and changes with `mise exec -- openspec view`.
+Browse specs and changes:
+
+```shell
+mise exec -- openspec view
+```
 
 ## Docs
 
 The project's docs, the domain among them, are a site built from `docs/`
-and published at <{{ docs_url }}>;
-`mise run docs:serve` serves it on this machine,
-and `mise tasks ls` lists the rest.
+and published at <{{ docs_url }}>.
+Serve it on this machine:
+
+```shell
+mise run docs:serve
+```
+
+`mise tasks ls` lists the other tasks.
 
 ## Hooks
 
