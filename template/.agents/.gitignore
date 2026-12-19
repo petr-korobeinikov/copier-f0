@@ -5,3 +5,6 @@
 !/skills/.openspec-target
 !/skills/openspec
 !/skills/openspec-*
+
+# Briefs for a session: its input, never the project's record.
+/brief/

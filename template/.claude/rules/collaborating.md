@@ -7,6 +7,8 @@
   no session hands uncommitted work to the next.
   Only a file version control ignores,
   or one outside the repository, stays uncommitted.
+- **A brief written for a session lies in `.agents/brief/`, which git ignores,**
+  and is never committed.
 - **Nothing is committed to `develop` or to a `feature/` or `bugfix/` branch
   before the operator has reviewed its diff in CLion;**
   a passing hook does not replace it.
