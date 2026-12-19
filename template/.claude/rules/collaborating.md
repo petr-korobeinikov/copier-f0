@@ -25,9 +25,8 @@
   Name the trade-off instead of listing every option.
   Push back on a decision that looks wrong and say why;
   silent agreement is worse than an argument.
-- **This project is young and most of it is undecided.**
-  A rule is written down only once it has been settled,
-  and everything absent is still open.
+- **A rule is written down only once it has been settled,
+  and everything absent is still open.**
   Do not invent a domain fact, a file layout or a dependency to fill a gap -
   propose it as a decision and ask,
   or say plainly that the change cannot be specified
