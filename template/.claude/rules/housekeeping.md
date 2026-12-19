@@ -17,7 +17,7 @@ the comment rule in `.claude/rules/engineering.md`
 holds each one to its why whenever the code under it changes.
 
 A housekeeping pass opens with an audit split by dimension -
-names, the statements comments and the README make,
+names, the statements comments, the README and `docs/` make,
 structure and build, tests -
 in which each auditor only reads,
 citing every finding by file and line with its count and the rule it breaks.
