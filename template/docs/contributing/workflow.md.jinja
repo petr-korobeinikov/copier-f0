@@ -27,8 +27,9 @@ git flow feature finish <id> --squash-message "<the subject its proposal names>"
 
 Browse specs and changes with `mise exec -- openspec view`.
 
-To restore the agent skills in a fresh clone,
-at the commits `skills-lock.json` pins:
+`mise run setup` installs the agent skills in a fresh clone,
+at the commits `skills-lock.json` pins.
+To install them alone:
 
 ```shell
 mise run skills:install

@@ -26,11 +26,10 @@ in Conventional Commits,
 and nothing after it.
 
 ```shell
-mise exec -- prek install           # wire both git hooks
 mise exec -- prek run --all-files   # every pre-commit hook over the whole tree
 ```
 
-`mise run setup` runs `prek install` in a fresh clone;
+`mise run setup` wires both git hooks in a fresh clone;
 run it again after a prek upgrade:
 the generated hooks pin the path of the prek binary they were installed from,
 and that path carries the version.

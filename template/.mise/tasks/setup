@@ -2,8 +2,8 @@
 # https://mise.jdx.dev/tasks/file-tasks.html
 
 #MISE description="""\
-#MISE   Set up git-flow, the prek hooks and the pinned Flipper SDK, \
-#MISE   at the project's birth and in every fresh clone"""
+#MISE   Set up this clone, or bring it up to date: \
+#MISE   git-flow, the prek hooks, the pinned Flipper SDK and the agent skills"""
 set -eu
 
 root=$(pwd -P)
@@ -90,6 +90,10 @@ require_pinned_sdk() {
     || refuse "SDK $version deployed, $FLIPPER_SDK_VERSION pinned"
 }
 
+install_agent_skills() {
+  mise run skills:install
+}
+
 require_darwin
 track_base_branches
 init_git_flow
@@ -101,3 +105,4 @@ trim_clang_format
 build_app
 require_untouched_home
 require_pinned_sdk
+install_agent_skills

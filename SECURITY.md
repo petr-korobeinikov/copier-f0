@@ -39,16 +39,13 @@ The script runs, in order:
 | Step | What it does |
 |---|---|
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
-| `mise run skills:install` | writes `skills-lock.json` from the template's `.agents/template-skills-lock.json` and installs the skills of `petr-korobeinikov/skills` it pins by commit and content hash; the `skills` CLI is pinned in `mise.toml` |
 | `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init` | creates the repository |
-| `mise run setup` | sets up git-flow from `.gitflow`, writes the `pre-commit` and `commit-msg` hooks, and deploys the Flipper SDK under `sandbox-exec` |
+| `mise run setup` | sets up git-flow from `.gitflow`, writes the `pre-commit` and `commit-msg` hooks, deploys the Flipper SDK under `sandbox-exec`, then runs `mise run skills:install`, which writes `skills-lock.json` from the template's `.agents/template-skills-lock.json` and installs the skills of `petr-korobeinikov/skills` it pins by commit and content hash; the `skills` CLI is pinned in `mise.toml` |
 
 If a step fails,
 the script stops and prints the commands that finish the setup by hand;
 generation still succeeds.
-A failed skills install only warns,
-and the script goes on.
 In a subdirectory of another repository
 the script stops before `git init` and touches neither that repository nor its hooks.
 

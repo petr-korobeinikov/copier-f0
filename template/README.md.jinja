@@ -14,20 +14,24 @@ git-cliff, ShellCheck, actionlint and act.
 
 ## Get Started
 
-A fresh clone needs this once, on macOS;
-`copier copy` has done it for the generated project:
+On macOS:
 
 ```shell
 mise trust
-mise install
 mise run setup
-mise run skills:install
 ```
 
-| Command | Does |
-|---|---|
-| `mise run setup` | sets up git-flow from `.gitflow`, installs the git hooks (see [Hooks](#hooks)), deploys the pinned SDK and builds the app once |
-| `mise run skills:install` | installs the agent skills, see [Skills](#skills) |
+mise installs the pinned tools before it runs the task,
+and the task sets up what a clone does not carry:
+
+- the branch model, from `.gitflow`;
+- the git hooks, from `prek.toml`, see [Hooks](#hooks);
+- the Flipper SDK `mise.toml` pins, with the app built on it once;
+- the agent skills, see [Skills](#skills).
+
+It is safe to run again,
+and a pull that changes any of these files calls for it.
+`copier copy` has done the same for the generated project.
 
 With the Flipper on USB and unlocked,
 build the app, upload it and start it:
@@ -95,11 +99,10 @@ and run by
 `.github/workflows/ci.yml` runs them again on every push and pull request.
 
 ```shell
-mise exec -- prek install
 mise exec -- prek run --all-files
 ```
 
-Re-run `prek install` after a prek upgrade:
+Re-run `mise run setup` after a prek upgrade:
 the git hooks pin the path of the prek binary they were installed from,
 and that path carries the version.
 

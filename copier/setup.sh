@@ -10,7 +10,6 @@ warn() {
 setup: finish it with:
   mise trust
   mise install
-  mise run skills:install
   git init
   mise run setup
 setup: after the first commit, `copier update` writes the OpenSpec skills.
@@ -19,7 +18,7 @@ EOF
 }
 
 skip() {
-  echo "setup: $1 — git-flow, the hooks and the Flipper SDK skipped." >&2
+  echo "setup: $1 — git-flow, the hooks, the Flipper SDK and the agent skills skipped." >&2
   exit 0
 }
 
@@ -30,11 +29,6 @@ require_mise() {
 install_toolchain() {
   mise trust >/dev/null 2>&1 || warn "mise trust failed"
   mise install || warn "mise install failed"
-}
-
-install_agent_skills() {
-  mise run skills:install \
-    || echo "setup: agent skills install failed — run \`mise run skills:install\` to retry." >&2
 }
 
 regenerate_openspec_skills() {
@@ -49,16 +43,15 @@ init_git() {
   fi
 }
 
-# git-flow, the prek hooks and the pinned Flipper SDK, as in every fresh clone.
+# git-flow, the prek hooks, the pinned Flipper SDK and the agent skills, as in every fresh clone.
 run_setup() {
   mise run setup || warn "mise run setup failed"
 }
 
 require_mise
 install_toolchain
-install_agent_skills
 regenerate_openspec_skills
 init_git
 run_setup
 
-echo "setup: OpenSpec (Claude-only, every workflow) + git-flow-next + prek + the Flipper SDK initialized."
+echo "setup: OpenSpec (Claude-only, every workflow) + git-flow-next + prek + the Flipper SDK + the agent skills initialized."
