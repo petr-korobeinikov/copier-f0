@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.5 — 2026-12-19
+
+### 🚀 Features
+
+- Set up a clone with one command (`80201d0`)
+- Lint shell scripts with shellcheck (`3cef6b5`)
+- Build the docs site into .cache (`c417297`)
+- Understand the code before fixing it (`c5b7d6a`)
+- Check the docs in housekeeping (`a23b0e3`)
+- Keep texts free of false contrast and clichés (`6ceb186`)
+- Keep briefs in .agents/brief (`033660b`)
+
+### 📚 Documentation
+
+- Drop the young project line from the rules (`fc4a48a`)
+
 ## 2026.12.4 — 2026-12-18
 
 ### 🚀 Features
