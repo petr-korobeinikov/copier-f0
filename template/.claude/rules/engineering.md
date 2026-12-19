@@ -20,6 +20,9 @@ and the value it expects on the right
 (`assert(counter_count(counter) == 3)`).
 Tests go where the risk is, not one per scenario.
 
+Code is never coaxed into working by trying one fix after another:
+it is understood first, and works by design.
+
 The code is idiomatic C at the level of nginx as Igor Sysoev wrote it:
 strict, tidy and uniform, read left to right and top to bottom.
 The style rules are Flipper's:
