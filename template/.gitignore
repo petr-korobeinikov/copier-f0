@@ -1,12 +1,11 @@
 # https://git-scm.com/docs/gitignore
 
-# Every tool's cache, such as PYTHONPYCACHEPREFIX in mise.toml.
+# Every tool's cache, such as PYTHONPYCACHEPREFIX in mise.toml, and Zensical's build output.
 /.cache/
 .ufbt/
 dist/
 .vscode/
 .act/
-/.site/
 # A user-wide `.idea` ignore would hide the folder, and with it every file named below.
 !.idea/
 .idea/*

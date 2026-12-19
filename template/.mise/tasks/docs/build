@@ -2,6 +2,6 @@
 # https://mise.jdx.dev/tasks/file-tasks.html
 
 #MISE description="""\
-#MISE   Build the docs/ site into the git-ignored .site/, \
+#MISE   Build the docs/ site into the git-ignored .cache/site/, \
 #MISE   failing on any warning, as the hook does"""
 exec zensical build --strict --clean
