@@ -33,6 +33,17 @@
   never the files or lines it touches:
   a wide mechanical edit, settled and checked by a script, is relatively simple.
   The operator switches or not, and the session goes on with whatever is set.
+- **A change is the smallest part that is useful once released.**
+  Before the proposal, the session names each part of the roadmap's item
+  that could be released alone, and plans only the first;
+  an item's scope is a wish, not a size.
+- **A change touches one capability and runs to 12 tasks.**
+  Over either, the session proposes a split before it writes the specs.
+- **What a review adds is a change of its own,**
+  unless the plan is wrong without it.
+  What the design does not draw yet is always one.
+- **A scenario stays only if it can fail while every other one passes.**
+  It never repeats another requirement or another spec.
 - **Every plan passes `openspec validate <id> --strict` before the operator reviews it**
   and keeps `wc -w` within the budgets the `rules` give, a tenth over at most;
   once reviewed, it becomes the branch's first commit.
