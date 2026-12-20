@@ -39,7 +39,7 @@ and driven through Claude Code.
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, shellcheck, OpenSpec validation, the docs site's strict build, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/` and published on GitHub Pages |
 | CI and release | GitHub Actions, run locally through act; `mise run release` cuts a `MAJOR.MINOR` release, and its tag prepares the Flipper Apps Catalog submission |
-| Agent skills | `dependency-audit`, `git-flow-next`, `mise`, `sembr` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `.agents/template-skills-lock.json` and merged into `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Agent skills | `dependency-audit`, `git-flow-next`, `mise-strict`, `sembr` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `.agents/template-skills-lock.json` and merged into `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 
 ## Requirements
 
